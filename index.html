@@ -6,431 +6,102 @@
 <title>Questionário – Bem-estar, Qualidade de Vida e Atividade Física</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
     background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    color: #1a1a1a;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; color: #1a1a1a;
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
   }
-
-  .container {
-    width: 100%;
-    max-width: 800px;
-    background: #ffffff;
-    border-radius: 22px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.35);
-    overflow: hidden;
-  }
-
-  header {
-    background: linear-gradient(120deg, #11998e, #38ef7d);
-    color: #fff;
-    padding: 24px 28px 20px;
-  }
+  .container { width: 100%; max-width: 800px; background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.35); overflow: hidden; }
+  header { background: linear-gradient(120deg, #11998e, #38ef7d); color: #fff; padding: 24px 28px 20px; }
   header h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
   header p  { font-size: .85rem; opacity: .92; margin-top: 6px; }
-
-  .anti-fraud-banner {
-    background: #fff8e1;
-    border-bottom: 2px solid #fbbf24;
-    color: #7a5b00;
-    font-size: .78rem;
-    font-weight: 700;
-    text-align: center;
-    padding: 8px 14px;
-    letter-spacing: .2px;
-  }
-
-  /* ---------- Tela de identificação ---------- */
+  .anti-fraud-banner { background: #fff8e1; border-bottom: 2px solid #fbbf24; color: #7a5b00; font-size: .78rem; font-weight: 700; text-align: center; padding: 8px 14px; letter-spacing: .2px; }
   #startScreen { padding: 30px 28px 34px; }
-  .start-hero {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .start-hero .icon {
-    font-size: 3rem;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-  .start-hero h2 {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: #14232e;
-    margin-bottom: 6px;
-  }
-  .start-hero p {
-    font-size: .9rem;
-    color: #5b6b7a;
-    line-height: 1.5;
-  }
-
-  .start-form {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: .82rem;
-    font-weight: 700;
-    color: #33475a;
-    margin-bottom: 6px;
-  }
-
-  .form-input, .form-select {
-    width: 100%;
-    padding: 12px 14px;
-    border: 2px solid #e2e9ef;
-    border-radius: 10px;
-    font-size: .95rem;
-    font-family: inherit;
-    color: #1a2b38;
-    outline: none;
-    background: #f7fafc;
-    transition: border-color .2s, background .2s;
-  }
-  .form-input:focus, .form-select:focus {
-    border-color: #38ef7d;
-    background: #fff;
-  }
+  .start-hero { text-align: center; margin-bottom: 24px; }
+  .start-hero .icon { font-size: 3rem; line-height: 1; margin-bottom: 10px; }
+  .start-hero h2 { font-size: 1.3rem; font-weight: 800; color: #14232e; margin-bottom: 6px; }
+  .start-hero p { font-size: .9rem; color: #5b6b7a; line-height: 1.5; }
+  .start-form { display: flex; flex-direction: column; gap: 14px; max-width: 440px; margin: 0 auto; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 700; color: #33475a; margin-bottom: 6px; }
+  .form-input, .form-select { width: 100%; padding: 12px 14px; border: 2px solid #e2e9ef; border-radius: 10px; font-size: .95rem; font-family: inherit; color: #1a2b38; outline: none; background: #f7fafc; transition: border-color .2s, background .2s; }
+  .form-input:focus, .form-select:focus { border-color: #38ef7d; background: #fff; }
   .form-input::placeholder { color: #98a8b5; }
-
-  .form-error {
-    color: #ef4444;
-    font-size: .82rem;
-    font-weight: 700;
-    text-align: center;
-    margin-top: 4px;
-  }
+  .form-error { color: #ef4444; font-size: .82rem; font-weight: 700; text-align: center; margin-top: 4px; }
   .form-error[hidden] { display: none; }
-
-  /* ---------- Barra de progresso ---------- */
   .progress-wrap { padding: 16px 28px 0; }
-  .progress-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: .8rem;
-    font-weight: 600;
-    color: #5b6b7a;
-    margin-bottom: 8px;
-  }
-  .progress-track {
-    height: 10px;
-    background: #e6ecf1;
-    border-radius: 99px;
-    overflow: hidden;
-  }
-  .progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #11998e, #38ef7d);
-    border-radius: 99px;
-    transition: width .45s ease;
-  }
-
+  .progress-info { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 600; color: #5b6b7a; margin-bottom: 8px; }
+  .progress-track { height: 10px; background: #e6ecf1; border-radius: 99px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #11998e, #38ef7d); border-radius: 99px; transition: width .45s ease; }
   main { padding: 22px 28px 28px; }
-
-  .question-text {
-    font-size: 1.08rem;
-    font-weight: 700;
-    line-height: 1.45;
-    color: #14232e;
-    margin-bottom: 18px;
-  }
-
+  .question-text { font-size: 1.02rem; font-weight: 700; line-height: 1.55; color: #14232e; margin-bottom: 18px; }
+  .question-text em { font-style: normal; color: #0369a1; }
   .options { display: flex; flex-direction: column; gap: 10px; }
-
-  .option {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    text-align: left;
-    padding: 14px 16px;
-    background: #f7fafc;
-    border: 2px solid #e2e9ef;
-    border-radius: 12px;
-    font-size: .95rem;
-    font-family: inherit;
-    color: #1a2b38;
-    cursor: pointer;
-    transition: all .18s ease;
-  }
-  .option:hover:not(:disabled) {
-    border-color: #38ef7d;
-    background: #f0fdf6;
-    transform: translateX(3px);
-  }
+  .option { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; background: #f7fafc; border: 2px solid #e2e9ef; border-radius: 12px; font-size: .95rem; font-family: inherit; color: #1a2b38; cursor: pointer; transition: all .18s ease; }
+  .option:hover:not(:disabled) { border-color: #38ef7d; background: #f0fdf6; transform: translateX(3px); }
   .option:disabled { cursor: default; }
-
-  .option .letter {
-    flex: 0 0 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #dbe6ee;
-    color: #33475a;
-    font-weight: 700;
-    border-radius: 50%;
-    font-size: .85rem;
-    transition: all .18s ease;
-  }
-
+  .option .letter { flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #dbe6ee; color: #33475a; font-weight: 700; border-radius: 50%; font-size: .85rem; transition: all .18s ease; }
   .option.correct { background: #e7fbef; border-color: #22c55e; }
   .option.correct .letter { background: #22c55e; color: #fff; }
-
   .option.wrong { background: #fdecec; border-color: #ef4444; }
   .option.wrong .letter { background: #ef4444; color: #fff; }
-
   .option.faded { opacity: .55; }
-
-  .feedback {
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    font-size: .9rem;
-    line-height: 1.5;
-    border-left: 5px solid;
-    animation: fadeIn .25s ease;
-  }
+  .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-size: .9rem; line-height: 1.5; border-left: 5px solid; animation: fadeIn .25s ease; }
   .feedback.ok  { background: #e7fbef; border-color: #22c55e; color: #14663a; }
   .feedback.no  { background: #fdecec; border-color: #ef4444; color: #8c2020; }
   .feedback strong { display: block; margin-bottom: 4px; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .btn {
-    display: inline-block;
-    border: none;
-    border-radius: 12px;
-    padding: 13px 26px;
-    font-size: .95rem;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all .2s ease;
-  }
-  .btn-primary {
-    background: linear-gradient(120deg, #11998e, #38ef7d);
-    color: #fff;
-    box-shadow: 0 6px 16px rgba(17,153,142,.35);
-  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .btn { display: inline-block; border: none; border-radius: 12px; padding: 13px 26px; font-size: .95rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all .2s ease; }
+  .btn-primary { background: linear-gradient(120deg, #11998e, #38ef7d); color: #fff; box-shadow: 0 6px 16px rgba(17,153,142,.35); }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(17,153,142,.45); }
-
   .btn-secondary { background: #e6ecf1; color: #33475a; }
   .btn-secondary:hover { background: #d5dee6; }
-
   .btn-row { display: flex; justify-content: flex-end; margin-top: 20px; gap: 10px; }
-
   #result { padding: 30px 28px 34px; text-align: center; }
-
-  /* ---------- Card de identificação no resultado ---------- */
-  .student-card {
-    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
-    border: 1px solid #bae6fd;
-    border-radius: 16px;
-    padding: 18px 22px;
-    margin: 0 auto 22px;
-    max-width: 480px;
-    text-align: left;
-  }
-  .student-card .label {
-    font-size: .7rem;
-    font-weight: 800;
-    color: #0369a1;
-    text-transform: uppercase;
-    letter-spacing: .8px;
-    margin-bottom: 6px;
-  }
-  .student-card .name {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #14232e;
-    line-height: 1.3;
-    margin-bottom: 8px;
-    word-break: break-word;
-  }
-  .student-card .details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    font-size: .88rem;
-    color: #33475a;
-  }
-  .student-card .details span b {
-    color: #0369a1;
-    font-weight: 800;
-  }
-
-  .score-circle {
-    width: 168px;
-    height: 168px;
-    margin: 6px auto 20px;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: conic-gradient(#38ef7d 0deg, #e6ecf1 0deg);
-    position: relative;
-  }
-  .score-circle::after {
-    content: "";
-    position: absolute;
-    inset: 14px;
-    background: #fff;
-    border-radius: 50%;
-  }
+  .student-card { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 1px solid #bae6fd; border-radius: 16px; padding: 18px 22px; margin: 0 auto 22px; max-width: 480px; text-align: left; }
+  .student-card .label { font-size: .7rem; font-weight: 800; color: #0369a1; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
+  .student-card .name { font-size: 1.15rem; font-weight: 800; color: #14232e; line-height: 1.3; margin-bottom: 8px; word-break: break-word; }
+  .student-card .details { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; color: #33475a; }
+  .student-card .details span b { color: #0369a1; font-weight: 800; }
+  .score-circle { width: 168px; height: 168px; margin: 6px auto 20px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(#38ef7d 0deg, #e6ecf1 0deg); position: relative; }
+  .score-circle::after { content: ""; position: absolute; inset: 14px; background: #fff; border-radius: 50%; }
   .score-circle span { position: relative; z-index: 1; }
   .score-value { font-size: 2.2rem; font-weight: 800; color: #14232e; line-height: 1; }
   .score-label { font-size: .78rem; color: #5b6b7a; font-weight: 600; margin-top: 4px; }
-
   .result-title { font-size: 1.3rem; font-weight: 800; color: #14232e; margin-bottom: 8px; }
   .result-msg { font-size: .95rem; color: #4a5b69; line-height: 1.6; max-width: 560px; margin: 0 auto 22px; }
-
-  .fraud-report {
-    display: inline-block;
-    background: #fff8e1;
-    border: 1px solid #fbbf24;
-    color: #7a5b00;
-    font-size: .82rem;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 10px;
-    margin: 0 auto 20px;
-  }
-  .fraud-report.clean {
-    background: #e7fbef;
-    border-color: #22c55e;
-    color: #14663a;
-  }
-
-  .review {
-    text-align: left;
-    margin: 26px 0 22px;
-    border: 1px solid #e2e9ef;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .review summary {
-    cursor: pointer;
-    padding: 14px 16px;
-    background: #f7fafc;
-    font-weight: 700;
-    font-size: .9rem;
-    color: #33475a;
-    list-style: none;
-  }
+  .fraud-report { display: inline-block; background: #fff8e1; border: 1px solid #fbbf24; color: #7a5b00; font-size: .82rem; font-weight: 700; padding: 10px 18px; border-radius: 10px; margin: 0 auto 20px; }
+  .fraud-report.clean { background: #e7fbef; border-color: #22c55e; color: #14663a; }
+  .review { text-align: left; margin: 26px 0 22px; border: 1px solid #e2e9ef; border-radius: 12px; overflow: hidden; }
+  .review summary { cursor: pointer; padding: 14px 16px; background: #f7fafc; font-weight: 700; font-size: .9rem; color: #33475a; list-style: none; }
   .review summary::-webkit-details-marker { display: none; }
   .review summary::before { content: "▸ "; color: #11998e; }
   .review[open] summary::before { content: "▾ "; }
-
-  .review-item {
-    padding: 12px 16px;
-    border-top: 1px solid #eef3f7;
-    font-size: .85rem;
-    line-height: 1.5;
-  }
+  .review-item { padding: 12px 16px; border-top: 1px solid #eef3f7; font-size: .85rem; line-height: 1.5; }
   .review-item .rq { font-weight: 700; color: #14232e; margin-bottom: 4px; }
   .review-item .ra { color: #8c2020; }
   .review-item .rc { color: #14663a; font-weight: 600; }
-  .review-item .tag {
-    display: inline-block;
-    font-size: .7rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 99px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
+  .review-item .tag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
   .tag.ok { background: #e7fbef; color: #14663a; }
   .tag.no { background: #fdecec; color: #8c2020; }
-
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 25, 35, .75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 999;
-    animation: fadeIn .2s ease;
-  }
-  .modal {
-    background: #fff;
-    border-radius: 18px;
-    padding: 28px 26px 24px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,.4);
-  }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(10, 25, 35, .75); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 999; animation: fadeIn .2s ease; }
+  .modal { background: #fff; border-radius: 18px; padding: 28px 26px 24px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
   .modal h3 { font-size: 1.15rem; color: #14232e; margin-bottom: 8px; }
   .modal p  { font-size: .9rem; color: #5b6b7a; line-height: 1.5; margin-bottom: 16px; }
-  .modal input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 2px solid #e2e9ef;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-family: inherit;
-    text-align: center;
-    letter-spacing: 2px;
-    outline: none;
-    transition: border-color .2s;
-  }
+  .modal input { width: 100%; padding: 12px 14px; border: 2px solid #e2e9ef; border-radius: 10px; font-size: 1rem; font-family: inherit; text-align: center; letter-spacing: 2px; outline: none; transition: border-color .2s; }
   .modal input:focus { border-color: #38ef7d; }
   .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
   .modal-actions .btn { flex: 1; padding: 11px 18px; }
   .modal-error { color: #ef4444; font-size: .82rem; font-weight: 700; margin-top: 10px; }
   .modal-error[hidden] { display: none; }
-
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(120px);
-    background: #7a2e2e;
-    color: #fff;
-    font-size: .85rem;
-    font-weight: 700;
-    padding: 13px 22px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.4);
-    opacity: 0;
-    transition: all .35s ease;
-    z-index: 1000;
-    max-width: 90%;
-    text-align: center;
-    pointer-events: none;
-  }
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); background: #7a2e2e; color: #fff; font-size: .85rem; font-weight: 700; padding: 13px 22px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.4); opacity: 0; transition: all .35s ease; z-index: 1000; max-width: 90%; text-align: center; pointer-events: none; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   [hidden] { display: none !important; }
-
   @media (max-width: 560px) {
     header, main, #result, .progress-wrap, #startScreen { padding-left: 18px; padding-right: 18px; }
-    .question-text { font-size: 1rem; }
+    .question-text { font-size: .96rem; }
     .option { font-size: .9rem; padding: 12px 14px; }
     .btn { width: 100%; }
     .modal-actions { flex-direction: column; }
@@ -441,7 +112,6 @@
 <body>
 
 <div class="container">
-
   <header>
     <h1>Bem-estar, Qualidade de Vida e Atividade Física</h1>
     <p id="headerSubtitle">Educação Física – Ensino Médio · 20 questões</p>
@@ -451,14 +121,12 @@
     🔒 Modo seguro ativo · Não saia da página nem volte questões durante o questionário
   </div>
 
-  <!-- ===== TELA INICIAL — IDENTIFICAÇÃO ===== -->
   <div id="startScreen">
     <div class="start-hero">
       <div class="icon">📝</div>
       <h2>Identificação do Aluno</h2>
       <p>Preencha seus dados para iniciar o questionário.</p>
     </div>
-
     <form class="start-form" id="studentForm" novalidate>
       <div class="form-group">
         <label for="studentName">Nome completo</label>
@@ -477,25 +145,19 @@
         <label for="studentTurma">Turma</label>
         <input type="text" id="studentTurma" class="form-input" placeholder="Ex.: A, B, C..." maxlength="10" autocomplete="off" required>
       </div>
-
       <p class="form-error" id="formError" hidden>Preencha todos os campos corretamente.</p>
-
       <button type="submit" class="btn btn-primary" style="margin-top:8px;">Iniciar questionário →</button>
     </form>
   </div>
 
-  <!-- ===== QUESTIONÁRIO ===== -->
   <div id="quiz" hidden>
     <div class="progress-wrap">
       <div class="progress-info">
         <span id="counter">Questão 1 de 20</span>
         <span id="scoreLive">Acertos: 0</span>
       </div>
-      <div class="progress-track">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
     </div>
-
     <main>
       <p class="question-text" id="questionText"></p>
       <div class="options" id="options"></div>
@@ -506,9 +168,7 @@
     </main>
   </div>
 
-  <!-- ===== RESULTADO ===== -->
   <div id="result" hidden>
-    <!-- Card de identificação -->
     <div class="student-card" id="studentCard">
       <div class="label">Aluno</div>
       <div class="name" id="studentCardName"></div>
@@ -517,7 +177,6 @@
         <span>Turma: <b id="studentCardTurma"></b></span>
       </div>
     </div>
-
     <div class="score-circle" id="scoreCircle">
       <span class="score-value" id="scoreValue">0/20</span>
       <span class="score-label" id="scorePercent">0%</span>
@@ -531,7 +190,6 @@
     </details>
     <button class="btn btn-primary" id="restartBtn">Refazer o questionário 🔒</button>
   </div>
-
 </div>
 
 <div class="modal-overlay" id="passwordModal" hidden>
@@ -553,534 +211,129 @@
 /* =========================================================
    ⚙️ CONFIGURAÇÃO
    ========================================================= */
-const SENHA_PROFESSOR = "professor2024"; // <-- ALTERE AQUI
+const SENHA_PROFESSOR = "professor2024";
 const QTD_QUESTOES_POR_SESSAO = 20;
 
 /* =========================================================
-   BANCO DE QUESTÕES — 70 QUESTÕES
+   BANCO DE QUESTÕES — 120 QUESTÕES
    ========================================================= */
 const questionBank = [
-  /* ---------- BLOCO 1: CONCEITOS BÁSICOS (1–20) ---------- */
-  {
-    q: "O que é atividade física?",
-    options: [
-      "Qualquer movimento corporal produzido pelos músculos que resulte em gasto energético",
-      "Somente os treinos realizados em academias",
-      "Apenas esportes de competição de alto rendimento",
-      "Exercícios feitos exclusivamente com um personal trainer"
-    ],
-    correct: 0,
-    explanation: "Atividade física é qualquer movimento corporal produzido pela musculatura esquelética que gere gasto energético — vale caminhar, subir escadas, dançar, brincar ou praticar um esporte."
-  },
-  {
-    q: "O que diferencia o exercício físico da atividade física em geral?",
-    options: [
-      "O exercício físico só pode ser praticado dentro da escola",
-      "O exercício é planejado, estruturado e repetitivo, com objetivo definido",
-      "O exercício não gera gasto energético",
-      "O exercício envolve apenas alongamentos"
-    ],
-    correct: 1,
-    explanation: "O exercício físico é uma subcategoria da atividade física: é planejado, estruturado, repetitivo e tem um objetivo (melhorar a aptidão física, a saúde ou o desempenho)."
-  },
-  {
-    q: "Segundo a OMS, quantos minutos diários de atividade física moderada a vigorosa são recomendados para adolescentes de 5 a 17 anos?",
-    options: ["15 minutos", "30 minutos", "60 minutos", "120 minutos"],
-    correct: 2,
-    explanation: "A OMS recomenda em média 60 minutos por dia de atividade física moderada a vigorosa, incluindo atividades aeróbicas e de fortalecimento muscular e ósseo ao menos 3 vezes por semana."
-  },
-  {
-    q: "O conceito de qualidade de vida está mais bem descrito como:",
-    options: [
-      "Apenas a ausência de doenças",
-      "Apenas a condição financeira e o poder de consumo",
-      "Apenas o desempenho esportivo do indivíduo",
-      "A percepção do indivíduo sobre seu bem-estar físico, mental, social e ambiental"
-    ],
-    correct: 3,
-    explanation: "Qualidade de vida é uma percepção multidimensional: envolve saúde física, bem-estar psicológico, relações sociais, ambiente e autonomia — não apenas a ausência de doença."
-  },
-  {
-    q: "Sedentarismo é caracterizado por:",
-    options: [
-      "Praticar exercícios três vezes por semana",
-      "Pouca ou nenhuma atividade física regular, com muito tempo sentado ou em telas",
-      "Treinar em excesso sem orientação",
-      "Caminhar todos os dias até a escola"
-    ],
-    correct: 1,
-    explanation: "Sedentarismo é a falta de atividade física regular. Mesmo quem treina pode ter comportamento sedentário se passar muitas horas sentado."
-  },
-  {
-    q: "Qual das alternativas NÃO é um benefício da prática regular de atividade física?",
-    options: [
-      "Melhora da saúde cardiovascular",
-      "Redução do estresse e da ansiedade",
-      "Aumento do risco de doenças crônicas não transmissíveis",
-      "Fortalecimento de músculos e ossos"
-    ],
-    correct: 2,
-    explanation: "A atividade física regular REDUZ o risco de doenças crônicas (hipertensão, diabetes tipo 2, obesidade, entre outras)."
-  },
-  {
-    q: "Para que serve o aquecimento antes do exercício?",
-    options: [
-      "Para substituir o treino principal",
-      "Para emagrecer rapidamente",
-      "Para alongar ao máximo sem preparo prévio",
-      "Para elevar a temperatura corporal e preparar músculos e articulações, reduzindo o risco de lesões"
-    ],
-    correct: 3,
-    explanation: "O aquecimento aumenta a temperatura corporal, melhora o fluxo sanguíneo e a lubrificação articular, preparando o corpo para o esforço."
-  },
-  {
-    q: "Sobre a hidratação durante o exercício físico, é correto afirmar que:",
-    options: [
-      "Deve-se evitar beber água para não passar mal",
-      "A reposição de líquidos é importante para regular a temperatura corporal e repor as perdas pelo suor",
-      "A água só deve ser ingerida depois do treino",
-      "Apenas atletas de alto rendimento precisam se hidratar"
-    ],
-    correct: 1,
-    explanation: "A desidratação prejudica o desempenho e a regulação da temperatura. A recomendação é beber água antes, durante e depois da atividade física."
-  },
-  {
-    q: "Como o Índice de Massa Corporal (IMC) é calculado?",
-    options: [
-      "Peso dividido pela altura ao quadrado",
-      "Altura dividida pelo peso",
-      "Peso multiplicado pela altura",
-      "Idade dividida pelo peso"
-    ],
-    correct: 0,
-    explanation: "IMC = peso (kg) ÷ altura² (m). É um indicador geral, mas não diferencia massa muscular de gordura — por isso deve ser interpretado com cautela."
-  },
-  {
-    q: "Quais são os componentes da aptidão física relacionados à saúde?",
-    options: [
-      "Apenas a força muscular",
-      "Apenas a velocidade",
-      "Resistência cardiorrespiratória, força/resistência muscular, flexibilidade e composição corporal",
-      "Velocidade, agilidade, equilíbrio e coordenação motora"
-    ],
-    correct: 2,
-    explanation: "Os componentes relacionados à saúde são: resistência cardiorrespiratória, força e resistência muscular, flexibilidade e composição corporal."
-  },
-  {
-    q: "Flexibilidade é a capacidade de:",
-    options: [
-      "Realizar movimentos com grande amplitude articular",
-      "Levantar cargas máximas",
-      "Correr por longas distâncias",
-      "Executar movimentos com máxima velocidade"
-    ],
-    correct: 0,
-    explanation: "Flexibilidade é a amplitude de movimento disponível em uma articulação ou conjunto de articulações."
-  },
-  {
-    q: "A resistência aeróbica (cardiorrespiratória) está relacionada à:",
-    options: [
-      "Capacidade de levantar a carga máxima uma única vez",
-      "Capacidade do corpo de manter um esforço prolongado com produção de energia dependente de oxigênio",
-      "Velocidade de reação a um estímulo",
-      "Amplitude de movimento das articulações"
-    ],
-    correct: 1,
-    explanation: "É a capacidade do sistema cardiovascular e respiratório de fornecer oxigênio aos músculos durante esforços prolongados."
-  },
-  {
-    q: "Qual é a recomendação de sono para adolescentes de 14 a 17 anos?",
-    options: ["4 a 5 horas por noite", "6 horas por noite", "8 a 10 horas por noite", "12 a 14 horas por noite"],
-    correct: 2,
-    explanation: "A recomendação é de 8 a 10 horas de sono por noite. O sono adequado é essencial para memória, humor e recuperação física."
-  },
-  {
-    q: "Sobre o alongamento, é correto afirmar que:",
-    options: [
-      "Deve ser feito sempre antes de qualquer exercício intenso, com amplitude máxima",
-      "Substitui o exercício aeróbico",
-      "Não traz nenhum benefício ao corpo",
-      "Ajuda a manter ou ampliar a amplitude de movimento e é mais indicado após o aquecimento ou no fim da sessão"
-    ],
-    correct: 3,
-    explanation: "O alongamento contribui para a flexibilidade e o relaxamento muscular. Alongamentos intensos com o corpo 'frio' podem aumentar o risco de lesão."
-  },
-  {
-    q: "O que caracteriza o comportamento sedentário?",
-    options: [
-      "Dormir 8 horas por noite",
-      "Treinar uma hora por dia",
-      "Permanecer muito tempo sentado ou deitado em atividades de baixo gasto energético, como telas e TV",
-      "Ir caminhando para a escola"
-    ],
-    correct: 2,
-    explanation: "Comportamento sedentário é o tempo em atividades de baixo gasto energético na posição sentada ou deitada."
-  },
-  {
-    q: "Qual das situações abaixo é um exemplo de atividade física no tempo de lazer?",
-    options: [
-      "Fazer a lição de casa sentado",
-      "Jogar futebol com os amigos no fim de semana",
-      "Assistir a uma série deitado no sofá",
-      "Ir de carro até a escola"
-    ],
-    correct: 1,
-    explanation: "Atividades físicas de lazer são aquelas praticadas no tempo livre por prazer, como jogos, esportes, dança, caminhadas e brincadeiras."
-  },
-  {
-    q: "A prática regular de atividade física na adolescência está associada a:",
-    options: [
-      "Piora da autoestima e do convívio social",
-      "Aumento da ansiedade e do isolamento",
-      "Melhora do humor, da autoestima, da socialização e do rendimento escolar",
-      "Nenhum efeito sobre a saúde mental"
-    ],
-    correct: 2,
-    explanation: "A atividade física libera neurotransmissores como endorfina e serotonina, melhorando humor, autoestima e convívio social."
-  },
-  {
-    q: "Antes de iniciar um programa de exercícios físicos, é recomendável:",
-    options: [
-      "Começar imediatamente com cargas máximas",
-      "Passar por uma avaliação de saúde e iniciar de forma gradual e progressiva",
-      "Praticar somente treinos de alta intensidade",
-      "Dispensar qualquer orientação profissional"
-    ],
-    correct: 1,
-    explanation: "A progressão gradual e a avaliação prévia tornam a prática mais segura e eficaz."
-  },
-  {
-    q: "O aumento da frequência cardíaca durante o exercício é:",
-    options: [
-      "Sinal de doença cardíaca em qualquer situação",
-      "Motivo para interromper imediatamente a atividade",
-      "Sempre sinal de desidratação",
-      "Uma resposta normal do corpo ao esforço, que aumenta o aporte de oxigênio aos músculos"
-    ],
-    correct: 3,
-    explanation: "Durante o esforço, o coração bombeia mais sangue para levar oxigênio e nutrientes aos músculos — adaptação fisiológica normal."
-  },
-  {
-    q: "Qual conjunto de atitudes contribui para uma boa qualidade de vida?",
-    options: [
-      "Dormir pouco para estudar mais e pular refeições",
-      "Ficar a maior parte do dia em frente às telas",
-      "Equilíbrio entre estudo, sono adequado, alimentação saudável, atividade física regular e lazer",
-      "Consumir bebidas energéticas diariamente"
-    ],
-    correct: 2,
-    explanation: "Qualidade de vida resulta de um conjunto de hábitos equilibrados: sono, alimentação, movimento, saúde mental e convivência social."
-  },
+  /* =========================================================
+     BLOCO 1: CONCEITOS BÁSICOS (1–20)
+     ========================================================= */
+  { q: "O que é atividade física?", options: ["Qualquer movimento corporal produzido pelos músculos que resulte em gasto energético","Somente os treinos realizados em academias","Apenas esportes de competição de alto rendimento","Exercícios feitos exclusivamente com um personal trainer"], correct: 0, explanation: "Atividade física é qualquer movimento corporal produzido pela musculatura esquelética que gere gasto energético — vale caminhar, subir escadas, dançar, brincar ou praticar um esporte." },
+  { q: "O que diferencia o exercício físico da atividade física em geral?", options: ["O exercício físico só pode ser praticado dentro da escola","O exercício é planejado, estruturado e repetitivo, com objetivo definido","O exercício não gera gasto energético","O exercício envolve apenas alongamentos"], correct: 1, explanation: "O exercício físico é uma subcategoria da atividade física: é planejado, estruturado, repetitivo e tem um objetivo (melhorar a aptidão física, a saúde ou o desempenho)." },
+  { q: "Segundo a OMS, quantos minutos diários de atividade física moderada a vigorosa são recomendados para adolescentes de 5 a 17 anos?", options: ["15 minutos","30 minutos","60 minutos","120 minutos"], correct: 2, explanation: "A OMS recomenda em média 60 minutos por dia de atividade física moderada a vigorosa, incluindo atividades aeróbicas e de fortalecimento muscular e ósseo ao menos 3 vezes por semana." },
+  { q: "O conceito de qualidade de vida está mais bem descrito como:", options: ["Apenas a ausência de doenças","Apenas a condição financeira e o poder de consumo","Apenas o desempenho esportivo do indivíduo","A percepção do indivíduo sobre seu bem-estar físico, mental, social e ambiental"], correct: 3, explanation: "Qualidade de vida é uma percepção multidimensional: envolve saúde física, bem-estar psicológico, relações sociais, ambiente e autonomia — não apenas a ausência de doença." },
+  { q: "Sedentarismo é caracterizado por:", options: ["Praticar exercícios três vezes por semana","Pouca ou nenhuma atividade física regular, com muito tempo sentado ou em telas","Treinar em excesso sem orientação","Caminhar todos os dias até a escola"], correct: 1, explanation: "Sedentarismo é a falta de atividade física regular. Mesmo quem treina pode ter comportamento sedentário se passar muitas horas sentado." },
+  { q: "Qual das alternativas NÃO é um benefício da prática regular de atividade física?", options: ["Melhora da saúde cardiovascular","Redução do estresse e da ansiedade","Aumento do risco de doenças crônicas não transmissíveis","Fortalecimento de músculos e ossos"], correct: 2, explanation: "A atividade física regular REDUZ o risco de doenças crônicas (hipertensão, diabetes tipo 2, obesidade, entre outras)." },
+  { q: "Para que serve o aquecimento antes do exercício?", options: ["Para substituir o treino principal","Para emagrecer rapidamente","Para alongar ao máximo sem preparo prévio","Para elevar a temperatura corporal e preparar músculos e articulações, reduzindo o risco de lesões"], correct: 3, explanation: "O aquecimento aumenta a temperatura corporal, melhora o fluxo sanguíneo e a lubrificação articular, preparando o corpo para o esforço." },
+  { q: "Sobre a hidratação durante o exercício físico, é correto afirmar que:", options: ["Deve-se evitar beber água para não passar mal","A reposição de líquidos é importante para regular a temperatura corporal e repor as perdas pelo suor","A água só deve ser ingerida depois do treino","Apenas atletas de alto rendimento precisam se hidratar"], correct: 1, explanation: "A desidratação prejudica o desempenho e a regulação da temperatura. A recomendação é beber água antes, durante e depois da atividade física." },
+  { q: "Como o Índice de Massa Corporal (IMC) é calculado?", options: ["Peso dividido pela altura ao quadrado","Altura dividida pelo peso","Peso multiplicado pela altura","Idade dividida pelo peso"], correct: 0, explanation: "IMC = peso (kg) ÷ altura² (m). É um indicador geral, mas não diferencia massa muscular de gordura — por isso deve ser interpretado com cautela." },
+  { q: "Quais são os componentes da aptidão física relacionados à saúde?", options: ["Apenas a força muscular","Apenas a velocidade","Resistência cardiorrespiratória, força/resistência muscular, flexibilidade e composição corporal","Velocidade, agilidade, equilíbrio e coordenação motora"], correct: 2, explanation: "Os componentes relacionados à saúde são: resistência cardiorrespiratória, força e resistência muscular, flexibilidade e composição corporal." },
+  { q: "Flexibilidade é a capacidade de:", options: ["Realizar movimentos com grande amplitude articular","Levantar cargas máximas","Correr por longas distâncias","Executar movimentos com máxima velocidade"], correct: 0, explanation: "Flexibilidade é a amplitude de movimento disponível em uma articulação ou conjunto de articulações." },
+  { q: "A resistência aeróbica (cardiorrespiratória) está relacionada à:", options: ["Capacidade de levantar a carga máxima uma única vez","Capacidade do corpo de manter um esforço prolongado com produção de energia dependente de oxigênio","Velocidade de reação a um estímulo","Amplitude de movimento das articulações"], correct: 1, explanation: "É a capacidade do sistema cardiovascular e respiratório de fornecer oxigênio aos músculos durante esforços prolongados." },
+  { q: "Qual é a recomendação de sono para adolescentes de 14 a 17 anos?", options: ["4 a 5 horas por noite","6 horas por noite","8 a 10 horas por noite","12 a 14 horas por noite"], correct: 2, explanation: "A recomendação é de 8 a 10 horas de sono por noite. O sono adequado é essencial para memória, humor e recuperação física." },
+  { q: "Sobre o alongamento, é correto afirmar que:", options: ["Deve ser feito sempre antes de qualquer exercício intenso, com amplitude máxima","Substitui o exercício aeróbico","Não traz nenhum benefício ao corpo","Ajuda a manter ou ampliar a amplitude de movimento e é mais indicado após o aquecimento ou no fim da sessão"], correct: 3, explanation: "O alongamento contribui para a flexibilidade e o relaxamento muscular. Alongamentos intensos com o corpo 'frio' podem aumentar o risco de lesão." },
+  { q: "O que caracteriza o comportamento sedentário?", options: ["Dormir 8 horas por noite","Treinar uma hora por dia","Permanecer muito tempo sentado ou deitado em atividades de baixo gasto energético, como telas e TV","Ir caminhando para a escola"], correct: 2, explanation: "Comportamento sedentário é o tempo em atividades de baixo gasto energético na posição sentada ou deitada." },
+  { q: "Qual das situações abaixo é um exemplo de atividade física no tempo de lazer?", options: ["Fazer a lição de casa sentado","Jogar futebol com os amigos no fim de semana","Assistir a uma série deitado no sofá","Ir de carro até a escola"], correct: 1, explanation: "Atividades físicas de lazer são aquelas praticadas no tempo livre por prazer, como jogos, esportes, dança, caminhadas e brincadeiras." },
+  { q: "A prática regular de atividade física na adolescência está associada a:", options: ["Piora da autoestima e do convívio social","Aumento da ansiedade e do isolamento","Melhora do humor, da autoestima, da socialização e do rendimento escolar","Nenhum efeito sobre a saúde mental"], correct: 2, explanation: "A atividade física libera neurotransmissores como endorfina e serotonina, melhorando humor, autoestima e convívio social." },
+  { q: "Antes de iniciar um programa de exercícios físicos, é recomendável:", options: ["Começar imediatamente com cargas máximas","Passar por uma avaliação de saúde e iniciar de forma gradual e progressiva","Praticar somente treinos de alta intensidade","Dispensar qualquer orientação profissional"], correct: 1, explanation: "A progressão gradual e a avaliação prévia tornam a prática mais segura e eficaz." },
+  { q: "O aumento da frequência cardíaca durante o exercício é:", options: ["Sinal de doença cardíaca em qualquer situação","Motivo para interromper imediatamente a atividade","Sempre sinal de desidratação","Uma resposta normal do corpo ao esforço, que aumenta o aporte de oxigênio aos músculos"], correct: 3, explanation: "Durante o esforço, o coração bombeia mais sangue para levar oxigênio e nutrientes aos músculos — adaptação fisiológica normal." },
+  { q: "Qual conjunto de atitudes contribui para uma boa qualidade de vida?", options: ["Dormir pouco para estudar mais e pular refeições","Ficar a maior parte do dia em frente às telas","Equilíbrio entre estudo, sono adequado, alimentação saudável, atividade física regular e lazer","Consumir bebidas energéticas diariamente"], correct: 2, explanation: "Qualidade de vida resulta de um conjunto de hábitos equilibrados: sono, alimentação, movimento, saúde mental e convivência social." },
 
-  /* ---------- BLOCO 2: FISIOLOGIA DO EXERCÍCIO (21–35) ---------- */
-  {
-    q: "Qual é a principal diferença entre exercício aeróbico e anaeróbico?",
-    options: [
-      "O aeróbico usa oxigênio como fonte principal de energia; o anaeróbico não depende dele",
-      "O aeróbico só pode ser feito na água",
-      "O anaeróbico dura horas e o aeróbico segundos",
-      "Não há diferença entre eles"
-    ],
-    correct: 0,
-    explanation: "No exercício aeróbico, a energia vem da oxidação de carboidratos e gorduras com uso de oxigênio (corrida longa, natação). No anaeróbico, o esforço é curto e intenso, sem depender de oxigênio (sprint, musculação pesada)."
-  },
-  {
-    q: "Segundo a OMS, quantas vezes por semana adolescentes devem fazer atividades de fortalecimento muscular e ósseo?",
-    options: ["Uma vez", "Ao menos três vezes", "Somente aos fins de semana", "Nenhuma vez"],
-    correct: 1,
-    explanation: "A OMS recomenda atividades de fortalecimento muscular e ósseo ao menos 3 vezes por semana, como parte dos 60 minutos diários."
-  },
-  {
-    q: "Para que serve a volta à calma (cool-down) ao final do exercício?",
-    options: [
-      "Para ganhar massa muscular mais rápido",
-      "Para substituir o alongamento",
-      "Para reduzir gradualmente a frequência cardíaca e evitar tonturas e lesões",
-      "Para aumentar a pressão arterial"
-    ],
-    correct: 2,
-    explanation: "A volta à calma ajuda o corpo a retornar ao estado de repouso de forma segura, reduzindo a FC e prevenindo tonturas."
-  },
-  {
-    q: "Qual grupo muscular é o principal trabalhado na flexão de braço (push-up)?",
-    options: ["Panturrilha e glúteos", "Peitoral, tríceps e ombros", "Apenas o abdômen", "Apenas a lombar"],
-    correct: 1,
-    explanation: "A flexão de braço trabalha principalmente peitoral maior, tríceps e deltoides, além do core como estabilizador."
-  },
-  {
-    q: "Qual é o principal combustível energético utilizado em exercícios de alta intensidade e curta duração?",
-    options: ["Gordura corporal", "Proteína muscular", "Carboidrato (glicogênio muscular)", "Vitamina C"],
-    correct: 2,
-    explanation: "Em esforços intensos e curtos, o corpo usa prioritariamente glicogênio muscular (carboidrato armazenado)."
-  },
-  {
-    q: "Qual é a principal função das proteínas na alimentação do praticante de exercícios?",
-    options: [
-      "Fornecer energia imediata para corridas longas",
-      "Construir e reparar tecidos, incluindo músculos",
-      "Substituir a água do corpo",
-      "Aumentar a frequência cardíaca"
-    ],
-    correct: 1,
-    explanation: "As proteínas são os blocos de construção dos tecidos. São essenciais para reparo muscular após o exercício, mas não são a principal fonte energética."
-  },
-  {
-    q: "O que é o chamado 'runner's high' (euforia do corredor)?",
-    options: [
-      "Uma lesão típica de corredores",
-      "Sensação de bem-estar e euforia associada à liberação de endorfinas após exercício prolongado",
-      "Aumento da pressão arterial",
-      "Dor muscular intensa"
-    ],
-    correct: 1,
-    explanation: "O 'runner's high' é a sensação de bem-estar relatada após exercícios aeróbicos prolongados, ligada à liberação de endorfinas e endocanabinoides."
-  },
-  {
-    q: "Qual é o intervalo mínimo recomendado entre sessões de força para o mesmo grupo muscular?",
-    options: ["Nenhum, pode treinar todos os dias", "Cerca de 24 a 48 horas", "Uma semana", "Um mês"],
-    correct: 1,
-    explanation: "Recomenda-se 24 a 48 horas de descanso para o mesmo grupo muscular, para permitir a recuperação e o crescimento."
-  },
-  {
-    q: "Qual é a diferença entre entorse e distensão?",
-    options: [
-      "São a mesma coisa",
-      "Entorse afeta ligamentos; distensão afeta músculos ou tendões",
-      "Entorse afeta ossos; distensão afeta a pele",
-      "Entorse ocorre só no joelho"
-    ],
-    correct: 1,
-    explanation: "Entorse é a lesão de ligamentos (que conectam osso a osso); distensão é a lesão de músculos ou tendões (que conectam músculo a osso)."
-  },
-  {
-    q: "Qual é o protocolo inicial recomendado em caso de entorse leve?",
-    options: [
-      "Continuar o exercício normalmente",
-      "Aplicar calor imediatamente",
-      "Repouso, gelo, compressão e elevação (RICE)",
-      "Massagear forte a região"
-    ],
-    correct: 2,
-    explanation: "O protocolo RICE (Rest, Ice, Compression, Elevation) — repouso, gelo, compressão e elevação — é a conduta inicial em entorses e lesões leves."
-  },
-  {
-    q: "O que é overtraining (sobretreinamento)?",
-    options: [
-      "Treinar todos os dias por uma semana",
-      "Estado de fadiga crônica causado por treino intenso sem recuperação adequada",
-      "Aumentar a carga semanalmente",
-      "Treinar em jejum"
-    ],
-    correct: 1,
-    explanation: "O overtraining é o resultado de volume/intensidade excessivos sem descanso suficiente, levando a queda de desempenho, fadiga, insônia e alterações de humor."
-  },
-  {
-    q: "Qual sintoma NÃO está tipicamente associado ao sobretreinamento?",
-    options: [
-      "Queda de desempenho",
-      "Insônia e irritabilidade",
-      "Aumento da motivação e do prazer em treinar",
-      "Fadiga persistente"
-    ],
-    correct: 2,
-    explanation: "No overtraining, o atleta apresenta queda de desempenho e desmotivação — o oposto do aumento de motivação."
-  },
-  {
-    q: "Como a prática regular de exercícios influencia o sono?",
-    options: [
-      "Piora a qualidade do sono",
-      "Não tem relação com o sono",
-      "Melhora a qualidade do sono, especialmente se não for muito próximo de dormir",
-      "Só melhora o sono em atletas profissionais"
-    ],
-    correct: 2,
-    explanation: "Exercícios regulares melhoram a qualidade do sono. Exercícios intensos muito próximos de dormir podem atrapalhar o adormecer."
-  },
-  {
-    q: "O que é o teste da fala para avaliar a intensidade do exercício?",
-    options: [
-      "Falar em voz alta durante o treino para medir a respiração",
-      "Se você consegue conversar durante o exercício, ele provavelmente é leve a moderado; se não consegue, é vigoroso",
-      "Contar as palavras ditas durante o treino",
-      "Um teste de audição"
-    ],
-    correct: 1,
-    explanation: "O 'talk test' (teste da fala) é uma forma simples de avaliar a intensidade: se a pessoa consegue conversar, o esforço é leve a moderado; se mal consegue falar, é vigoroso."
-  },
-  {
-    q: "Como se estima a frequência cardíaca máxima (FCmáx) de uma pessoa?",
-    options: ["220 menos a idade", "Peso dividido pela altura", "Idade multiplicada por 2", "Altura menos a idade"],
-    correct: 0,
-    explanation: "A estimativa clássica é FCmáx = 220 − idade. É uma aproximação e pode variar entre indivíduos."
-  },
+  /* =========================================================
+     BLOCO 2: FISIOLOGIA DO EXERCÍCIO (21–35)
+     ========================================================= */
+  { q: "Qual é a principal diferença entre exercício aeróbico e anaeróbico?", options: ["O aeróbico usa oxigênio como fonte principal de energia; o anaeróbico não depende dele","O aeróbico só pode ser feito na água","O anaeróbico dura horas e o aeróbico segundos","Não há diferença entre eles"], correct: 0, explanation: "No exercício aeróbico, a energia vem da oxidação de carboidratos e gorduras com uso de oxigênio. No anaeróbico, o esforço é curto e intenso, sem depender de oxigênio." },
+  { q: "Segundo a OMS, quantas vezes por semana adolescentes devem fazer atividades de fortalecimento muscular e ósseo?", options: ["Uma vez","Ao menos três vezes","Somente aos fins de semana","Nenhuma vez"], correct: 1, explanation: "A OMS recomenda atividades de fortalecimento muscular e ósseo ao menos 3 vezes por semana." },
+  { q: "Para que serve a volta à calma (cool-down) ao final do exercício?", options: ["Para ganhar massa muscular mais rápido","Para substituir o alongamento","Para reduzir gradualmente a frequência cardíaca e evitar tonturas e lesões","Para aumentar a pressão arterial"], correct: 2, explanation: "A volta à calma ajuda o corpo a retornar ao estado de repouso de forma segura, reduzindo a FC e prevenindo tonturas." },
+  { q: "Qual grupo muscular é o principal trabalhado na flexão de braço (push-up)?", options: ["Panturrilha e glúteos","Peitoral, tríceps e ombros","Apenas o abdômen","Apenas a lombar"], correct: 1, explanation: "A flexão de braço trabalha principalmente peitoral maior, tríceps e deltoides, além do core como estabilizador." },
+  { q: "Qual é o principal combustível energético utilizado em exercícios de alta intensidade e curta duração?", options: ["Gordura corporal","Proteína muscular","Carboidrato (glicogênio muscular)","Vitamina C"], correct: 2, explanation: "Em esforços intensos e curtos, o corpo usa prioritariamente glicogênio muscular (carboidrato armazenado)." },
+  { q: "Qual é a principal função das proteínas na alimentação do praticante de exercícios?", options: ["Fornecer energia imediata para corridas longas","Construir e reparar tecidos, incluindo músculos","Substituir a água do corpo","Aumentar a frequência cardíaca"], correct: 1, explanation: "As proteínas são os blocos de construção dos tecidos. São essenciais para reparo muscular após o exercício, mas não são a principal fonte energética." },
+  { q: "O que é o chamado 'runner's high' (euforia do corredor)?", options: ["Uma lesão típica de corredores","Sensação de bem-estar e euforia associada à liberação de endorfinas após exercício prolongado","Aumento da pressão arterial","Dor muscular intensa"], correct: 1, explanation: "O 'runner's high' é a sensação de bem-estar relatada após exercícios aeróbicos prolongados, ligada à liberação de endorfinas e endocanabinoides." },
+  { q: "Qual é o intervalo mínimo recomendado entre sessões de força para o mesmo grupo muscular?", options: ["Nenhum, pode treinar todos os dias","Cerca de 24 a 48 horas","Uma semana","Um mês"], correct: 1, explanation: "Recomenda-se 24 a 48 horas de descanso para o mesmo grupo muscular, para permitir a recuperação e o crescimento." },
+  { q: "Qual é a diferença entre entorse e distensão?", options: ["São a mesma coisa","Entorse afeta ligamentos; distensão afeta músculos ou tendões","Entorse afeta ossos; distensão afeta a pele","Entorse ocorre só no joelho"], correct: 1, explanation: "Entorse é a lesão de ligamentos (que conectam osso a osso); distensão é a lesão de músculos ou tendões (que conectam músculo a osso)." },
+  { q: "Qual é o protocolo inicial recomendado em caso de entorse leve?", options: ["Continuar o exercício normalmente","Aplicar calor imediatamente","Repouso, gelo, compressão e elevação (RICE)","Massagear forte a região"], correct: 2, explanation: "O protocolo RICE (Rest, Ice, Compression, Elevation) — repouso, gelo, compressão e elevação — é a conduta inicial em entorses e lesões leves." },
+  { q: "O que é overtraining (sobretreinamento)?", options: ["Treinar todos os dias por uma semana","Estado de fadiga crônica causado por treino intenso sem recuperação adequada","Aumentar a carga semanalmente","Treinar em jejum"], correct: 1, explanation: "O overtraining é o resultado de volume/intensidade excessivos sem descanso suficiente, levando a queda de desempenho, fadiga, insônia e alterações de humor." },
+  { q: "Qual sintoma NÃO está tipicamente associado ao sobretreinamento?", options: ["Queda de desempenho","Insônia e irritabilidade","Aumento da motivação e do prazer em treinar","Fadiga persistente"], correct: 2, explanation: "No overtraining, o atleta apresenta queda de desempenho e desmotivação — o oposto do aumento de motivação." },
+  { q: "Como a prática regular de exercícios influencia o sono?", options: ["Piora a qualidade do sono","Não tem relação com o sono","Melhora a qualidade do sono, especialmente se não for muito próximo de dormir","Só melhora o sono em atletas profissionais"], correct: 2, explanation: "Exercícios regulares melhoram a qualidade do sono. Exercícios intensos muito próximos de dormir podem atrapalhar o adormecer." },
+  { q: "O que é o teste da fala para avaliar a intensidade do exercício?", options: ["Falar em voz alta durante o treino para medir a respiração","Se você consegue conversar durante o exercício, ele provavelmente é leve a moderado; se não consegue, é vigoroso","Contar as palavras ditas durante o treino","Um teste de audição"], correct: 1, explanation: "O 'talk test' (teste da fala) é uma forma simples de avaliar a intensidade: se a pessoa consegue conversar, o esforço é leve a moderado; se mal consegue falar, é vigoroso." },
+  { q: "Como se estima a frequência cardíaca máxima (FCmáx) de uma pessoa?", options: ["220 menos a idade","Peso dividido pela altura","Idade multiplicada por 2","Altura menos a idade"], correct: 0, explanation: "A estimativa clássica é FCmáx = 220 − idade. É uma aproximação e pode variar entre indivíduos." },
 
-  /* ---------- BLOCO 3: SAÚDE E BEM-ESTAR (36–50) ---------- */
-  {
-    q: "Qual é o principal papel da água no organismo durante o exercício?",
-    options: [
-      "Aumentar a massa muscular",
-      "Regular a temperatura corporal, transportar nutrientes e lubrificar articulações",
-      "Fornecer energia direta aos músculos",
-      "Substituir a necessidade de dormir"
-    ],
-    correct: 1,
-    explanation: "A água regula a temperatura (via suor), transporta nutrientes e oxigênio, lubrifica articulações e participa de reações metabólicas."
-  },
-  {
-    q: "Quais são sinais comuns de desidratação durante o exercício?",
-    options: [
-      "Sede intensa, urina escura, tontura e queda de desempenho",
-      "Aumento da energia e euforia",
-      "Pele muito hidratada",
-      "Aumento do apetite"
-    ],
-    correct: 0,
-    explanation: "Sede, urina escura, tontura, dor de cabeça e queda de desempenho são sinais clássicos de desidratação."
-  },
-  {
-    q: "Qual é o nome dado ao conjunto de ossos, músculos e articulações que sustenta o corpo?",
-    options: ["Sistema endócrino", "Sistema locomotor (ou musculoesquelético)", "Sistema digestório", "Sistema nervoso central"],
-    correct: 1,
-    explanation: "O sistema locomotor (musculoesquelético) é formado por ossos, músculos, cartilagens, tendões, ligamentos e articulações."
-  },
-  {
-    q: "O que significa 'IMC' e para que serve?",
-    options: [
-      "Índice de Massa Corporal — indicador geral da relação peso/altura",
-      "Índice de Massa Cardíaca — mede a força do coração",
-      "Índice de Movimento Corporal — mede flexibilidade",
-      "Índice de Musculação Corporal — mede a força"
-    ],
-    correct: 0,
-    explanation: "O IMC é um indicador geral da relação entre peso e altura, útil como triagem, mas não diferencia massa muscular de gordura."
-  },
-  {
-    q: "Quais são os benefícios do treinamento de força para adolescentes?",
-    options: [
-      "Nenhum — é contraindicado antes dos 18 anos",
-      "Apenas estética",
-      "Melhora da força, densidade óssea, postura e prevenção de lesões, desde que bem orientado",
-      "Aumento imediato da altura"
-    ],
-    correct: 2,
-    explanation: "O treinamento de força bem orientado e com cargas adequadas é seguro e benéfico para adolescentes: melhora força, ossos, postura e reduz lesões."
-  },
-  {
-    q: "O que é 'composição corporal'?",
-    options: [
-      "Apenas o peso total da pessoa",
-      "A proporção entre massa magra (músculos, ossos, órgãos) e massa gorda no corpo",
-      "A altura da pessoa",
-      "A idade biológica"
-    ],
-    correct: 1,
-    explanation: "Composição corporal é a proporção entre massa magra e massa gorda. É mais informativa que o peso isolado."
-  },
-  {
-    q: "Qual destes é um exemplo de exercício anaeróbico?",
-    options: ["Corrida de 10 km", "Natação por 40 minutos", "Sprint de 100 metros", "Caminhada de 1 hora"],
-    correct: 2,
-    explanation: "O sprint de 100 metros é um esforço curto e muito intenso, típico do metabolismo anaeróbico."
-  },
-  {
-    q: "O que é 'frequência cardíaca de repouso'?",
-    options: [
-      "A FC medida após o exercício",
-      "A FC medida em repouso, geralmente ao acordar",
-      "A FC máxima possível",
-      "A FC durante o alongamento"
-    ],
-    correct: 1,
-    explanation: "A FC de repouso é medida em condições de calma, geralmente ao acordar. Em pessoas bem condicionadas, tende a ser menor."
-  },
-  {
-    q: "Como o exercício físico regular influencia a saúde mental?",
-    options: [
-      "Piora a ansiedade e a depressão",
-      "Não tem efeito comprovado",
-      "Reduz sintomas de ansiedade e depressão, melhora humor e autoestima",
-      "Só melhora em atletas"
-    ],
-    correct: 2,
-    explanation: "Diversos estudos mostram que a atividade física regular reduz sintomas de ansiedade e depressão, melhora humor, autoestima e bem-estar geral."
-  },
-  {
-    q: "Quais são os três macronutrientes essenciais na alimentação?",
-    options: [
-      "Vitaminas, minerais e água",
-      "Carboidratos, proteínas e gorduras",
-      "Açúcar, sal e gordura",
-      "Fibras, água e cafeína"
-    ],
-    correct: 1,
-    explanation: "Carboidratos, proteínas e gorduras são os macronutrientes — fornecem energia e matéria-prima para o corpo. Vitaminas, minerais e água são micronutrientes."
-  },
-  {
-    q: "Qual é a recomendação da OMS para reduzir o comportamento sedentário em adolescentes?",
-    options: [
-      "Nenhuma — não há recomendação",
-      "Limitar o tempo recreativo de tela e substituir por atividade física",
-      "Ficar sentado ao menos 6 horas por dia",
-      "Só reduzir o sono"
-    ],
-    correct: 1,
-    explanation: "A OMS recomenda limitar o tempo recreativo de tela e substituir o tempo sentado por atividade física de qualquer intensidade."
-  },
-  {
-    q: "O que é 'atividade física utilitária'?",
-    options: [
-      "Exercício feito em academias",
-      "Atividade física realizada como parte de tarefas do dia a dia (ir a pé à escola, subir escadas)",
-      "Esporte de competição",
-      "Treino com personal trainer"
-    ],
-    correct: 1,
-    explanation: "Atividade utilitária é a que faz parte das tarefas cotidianas — deslocar-se a pé ou de bicicleta, subir escadas, carregar compras — e também gera gasto energético."
-  },
-  {
-    q: "O que caracteriza a 'especialização precoce' no esporte e por que é discutida?",
-    options: [
-      "Treinar um único esporte intensamente desde cedo — pode aumentar risco de lesões e abandono",
-      "Praticar vários esportes na infância",
-      "Treinar apenas musculação",
-      "Nadar desde bebê"
-    ],
-    correct: 0,
-    explanation: "A especialização precoce (um único esporte desde muito cedo, com treinos intensos) está associada a maior risco de lesões por overuse, burnout e abandono esportivo."
-  },
-  {
-    q: "Como a atividade física se relaciona com o desempenho escolar?",
-    options: [
-      "Piora a concentração",
-      "Não tem relação",
-      "Pode melhorar atenção, memória e desempenho cognitivo",
-      "Só ajuda em Educação Física"
-    ],
-    correct: 2,
-    explanation: "Estudos mostram que a atividade física regular melhora atenção, memória de trabalho e humor, favorecendo o desempenho escolar."
-  },
-  {
-    q: "O que é 'agilidade' como componente da aptidão física?",
-    options: [
-      "Capacidade de levantar peso",
-      "Capacidade de mudar de direção rapidamente com controle",
-      "Capacidade de manter esforço por muito tempo",
-      "Capacidade de ficar parado em equilíbrio"
-    ],
-    correct: 1,
-    explanation: "Agilidade é a capacidade de mudar de direção e posição do corpo rapidamente, com controle e eficiência."
-  },
-  {
-    q: "O que é 'equilíbrio' como capacidade física?",
-    options: [
-      "Capacidade de manter o corpo estável em uma posição, parado ou em movimento",
-      "Capacidade de correr rápido",
-      "Capacidade de levantar peso",
-      "Capacidade de dormir bem"
-    ],
-    correct: 0,
-    explanation: "Equilíbrio é a capacidade de manter o corpo em estabilidade, estática (parado) ou dinâmica (em movimento)."
-  }
+  /* =========================================================
+     BLOCO 3: SAÚDE E BEM-ESTAR (36–50)
+     ========================================================= */
+  { q: "Qual é o principal papel da água no organismo durante o exercício?", options: ["Aumentar a massa muscular","Regular a temperatura corporal, transportar nutrientes e lubrificar articulações","Fornecer energia direta aos músculos","Substituir a necessidade de dormir"], correct: 1, explanation: "A água regula a temperatura (via suor), transporta nutrientes e oxigênio, lubrifica articulações e participa de reações metabólicas." },
+  { q: "Quais são sinais comuns de desidratação durante o exercício?", options: ["Sede intensa, urina escura, tontura e queda de desempenho","Aumento da energia e euforia","Pele muito hidratada","Aumento do apetite"], correct: 0, explanation: "Sede, urina escura, tontura, dor de cabeça e queda de desempenho são sinais clássicos de desidratação." },
+  { q: "Qual é o nome dado ao conjunto de ossos, músculos e articulações que sustenta o corpo?", options: ["Sistema endócrino","Sistema locomotor (ou musculoesquelético)","Sistema digestório","Sistema nervoso central"], correct: 1, explanation: "O sistema locomotor (musculoesquelético) é formado por ossos, músculos, cartilagens, tendões, ligamentos e articulações." },
+  { q: "O que significa 'IMC' e para que serve?", options: ["Índice de Massa Corporal — indicador geral da relação peso/altura","Índice de Massa Cardíaca — mede a força do coração","Índice de Movimento Corporal — mede flexibilidade","Índice de Musculação Corporal — mede a força"], correct: 0, explanation: "O IMC é um indicador geral da relação entre peso e altura, útil como triagem, mas não diferencia massa muscular de gordura." },
+  { q: "Quais são os benefícios do treinamento de força para adolescentes?", options: ["Nenhum — é contraindicado antes dos 18 anos","Apenas estética","Melhora da força, densidade óssea, postura e prevenção de lesões, desde que bem orientado","Aumento imediato da altura"], correct: 2, explanation: "O treinamento de força bem orientado e com cargas adequadas é seguro e benéfico para adolescentes: melhora força, ossos, postura e reduz lesões." },
+  { q: "O que é 'composição corporal'?", options: ["Apenas o peso total da pessoa","A proporção entre massa magra (músculos, ossos, órgãos) e massa gorda no corpo","A altura da pessoa","A idade biológica"], correct: 1, explanation: "Composição corporal é a proporção entre massa magra e massa gorda. É mais informativa que o peso isolado." },
+  { q: "Qual destes é um exemplo de exercício anaeróbico?", options: ["Corrida de 10 km","Natação por 40 minutos","Sprint de 100 metros","Caminhada de 1 hora"], correct: 2, explanation: "O sprint de 100 metros é um esforço curto e muito intenso, típico do metabolismo anaeróbico." },
+  { q: "O que é 'frequência cardíaca de repouso'?", options: ["A FC medida após o exercício","A FC medida em repouso, geralmente ao acordar","A FC máxima possível","A FC durante o alongamento"], correct: 1, explanation: "A FC de repouso é medida em condições de calma, geralmente ao acordar. Em pessoas bem condicionadas, tende a ser menor." },
+  { q: "Como o exercício físico regular influencia a saúde mental?", options: ["Piora a ansiedade e a depressão","Não tem efeito comprovado","Reduz sintomas de ansiedade e depressão, melhora humor e autoestima","Só melhora em atletas"], correct: 2, explanation: "Diversos estudos mostram que a atividade física regular reduz sintomas de ansiedade e depressão, melhora humor, autoestima e bem-estar geral." },
+  { q: "Quais são os três macronutrientes essenciais na alimentação?", options: ["Vitaminas, minerais e água","Carboidratos, proteínas e gorduras","Açúcar, sal e gordura","Fibras, água e cafeína"], correct: 1, explanation: "Carboidratos, proteínas e gorduras são os macronutrientes — fornecem energia e matéria-prima para o corpo. Vitaminas, minerais e água são micronutrientes." },
+  { q: "Qual é a recomendação da OMS para reduzir o comportamento sedentário em adolescentes?", options: ["Nenhuma — não há recomendação","Limitar o tempo recreativo de tela e substituir por atividade física","Ficar sentado ao menos 6 horas por dia","Só reduzir o sono"], correct: 1, explanation: "A OMS recomenda limitar o tempo recreativo de tela e substituir o tempo sentado por atividade física de qualquer intensidade." },
+  { q: "O que é 'atividade física utilitária'?", options: ["Exercício feito em academias","Atividade física realizada como parte de tarefas do dia a dia (ir a pé à escola, subir escadas)","Esporte de competição","Treino com personal trainer"], correct: 1, explanation: "Atividade utilitária é a que faz parte das tarefas cotidianas — deslocar-se a pé ou de bicicleta, subir escadas, carregar compras — e também gera gasto energético." },
+  { q: "O que caracteriza a 'especialização precoce' no esporte e por que é discutida?", options: ["Treinar um único esporte intensamente desde cedo — pode aumentar risco de lesões e abandono","Praticar vários esportes na infância","Treinar apenas musculação","Nadar desde bebê"], correct: 0, explanation: "A especialização precoce (um único esporte desde muito cedo, com treinos intensos) está associada a maior risco de lesões por overuse, burnout e abandono esportivo." },
+  { q: "Como a atividade física se relaciona com o desempenho escolar?", options: ["Piora a concentração","Não tem relação","Pode melhorar atenção, memória e desempenho cognitivo","Só ajuda em Educação Física"], correct: 2, explanation: "Estudos mostram que a atividade física regular melhora atenção, memória de trabalho e humor, favorecendo o desempenho escolar." },
+  { q: "O que é 'agilidade' como componente da aptidão física?", options: ["Capacidade de levantar peso","Capacidade de mudar de direção rapidamente com controle","Capacidade de manter esforço por muito tempo","Capacidade de ficar parado em equilíbrio"], correct: 1, explanation: "Agilidade é a capacidade de mudar de direção e posição do corpo rapidamente, com controle e eficiência." },
+  { q: "O que é 'equilíbrio' como capacidade física?", options: ["Capacidade de manter o corpo estável em uma posição, parado ou em movimento","Capacidade de correr rápido","Capacidade de levantar peso","Capacidade de dormir bem"], correct: 0, explanation: "Equilíbrio é a capacidade de manter o corpo em estabilidade, estática (parado) ou dinâmica (em movimento)." },
+
+  /* =========================================================
+     BLOCO 4: INTERPRETAÇÃO DE TEXTO (51–100)
+     ========================================================= */
+  { q: "Leia: <em>“O sedentarismo entre adolescentes cresceu nas últimas décadas, impulsionado pelo uso excessivo de telas e pela redução de deslocamentos ativos. Especialistas alertam que esse comportamento aumenta o risco de obesidade, diabetes e problemas cardiovasculares ainda na juventude.”</em> Qual é a ideia principal do texto?", options: ["A tecnologia é a única causa da obesidade juvenil","O sedentarismo entre jovens cresceu e traz riscos à saúde","Os adolescentes devem abandonar totalmente as telas","O sedentarismo não afeta crianças, apenas adultos"], correct: 1, explanation: "O texto apresenta o crescimento do sedentarismo entre adolescentes e seus riscos à saúde como ideia central. As telas são citadas como um dos fatores, não como causa única." },
+  { q: "Leia: <em>“Caminhar 30 minutos por dia pode parecer pouco, mas estudos mostram que essa prática reduz significativamente o risco de doenças cardíacas e melhora o humor.”</em> Pode-se inferir do texto que:", options: ["Qualquer quantidade de exercício é inútil","Atividades simples e de curta duração também trazem benefícios à saúde","Correr é mais importante que caminhar","Caminhar só ajuda o corpo, não a mente"], correct: 1, explanation: "O texto defende que mesmo uma atividade simples e curta (30 min de caminhada) traz benefícios, o que permite inferir que não é preciso fazer exercícios complexos para ter saúde." },
+  { q: "Leia: <em>“A prática regular de exercícios físicos tem sido apontada como uma aliada importante no tratamento da depressão e da ansiedade, pois estimula a liberação de neurotransmissores ligados ao prazer e ao bem-estar.”</em> O objetivo principal do texto é:", options: ["Criticar o tratamento medicamentoso da depressão","Defender que a atividade física contribui para a saúde mental","Proibir a prática de esportes por pessoas ansiosas","Demonstrar que depressão não tem cura"], correct: 1, explanation: "O texto apresenta a atividade física como aliada no tratamento de depressão e ansiedade, defendendo seus benefícios para a saúde mental." },
+  { q: "Leia: <em>“Embora o exercício físico melhore a qualidade do sono, treinar intensamente pouco antes de dormir pode ter o efeito contrário, dificultando o adormecer.”</em> De acordo com o texto:", options: ["Exercício nunca interfere no sono","É sempre recomendável treinar antes de dormir","O horário e a intensidade do exercício influenciam o sono","Pessoas que treinam não precisam dormir bem"], correct: 2, explanation: "O texto mostra que, embora o exercício melhore o sono, o horário e a intensidade (treino intenso próximo do sono) podem atrapalhar. Logo, esses fatores influenciam." },
+  { q: "Leia: <em>“Manter-se hidratado durante o exercício é fundamental para regular a temperatura corporal e repor as perdas pelo suor.”</em> Qual alternativa CONTRADIZ o texto?", options: ["Beber água durante o exercício ajuda a regular a temperatura","A hidratação repõe líquidos perdidos pelo suor","Evitar beber água durante o exercício é uma boa estratégia","A hidratação é importante para quem se exercita"], correct: 2, explanation: "O texto defende a hidratação como fundamental. Dizer que 'evitar beber água é uma boa estratégia' contradiz diretamente essa afirmação." },
+  { q: "Leia: <em>“Antes de iniciar qualquer atividade física intensa, é recomendável aquecer o corpo com movimentos leves, para que músculos e articulações se preparem para o esforço.”</em> Pode-se inferir que:", options: ["O aquecimento substitui o treino","O aquecimento é uma etapa de preparação que reduz riscos","Aquecer é opcional e sem efeito","Só atletas profissionais precisam aquecer"], correct: 1, explanation: "O texto apresenta o aquecimento como etapa preparatória para o esforço, o que permite inferir que ele reduz riscos de lesão e prepara o corpo." },
+  { q: "Leia: <em>“Alongamentos intensos com o corpo ainda frio podem aumentar o risco de lesões. Por isso, é mais indicado alongar após o aquecimento ou ao final da sessão.”</em> A ideia central do texto é:", options: ["O alongamento deve ser sempre feito antes do aquecimento","O alongamento deve ser evitado por completo","O momento adequado do alongamento influencia sua segurança","O alongamento é mais importante que o exercício aeróbico"], correct: 2, explanation: "O texto destaca que o momento em que se alonga influencia o risco de lesão, defendendo que o alongamento seja feito após o aquecimento ou no fim da sessão." },
+  { q: "Leia: <em>“O treinamento de força para adolescentes, quando bem orientado e com cargas adequadas, melhora força, postura e densidade óssea, além de reduzir o risco de lesões.”</em> De acordo com o texto:", options: ["O treino de força é contraindicado para adolescentes","O treino de força só traz benefícios se for de alta intensidade","Com orientação adequada, o treino de força é benéfico para adolescentes","Apenas adultos podem ganhar força"], correct: 2, explanation: "O texto afirma que, quando bem orientado e com cargas adequadas, o treino de força é benéfico para adolescentes." },
+  { q: "Leia: <em>“Enquanto o exercício aeróbico depende do oxigênio para gerar energia e pode ser mantido por longos períodos, o anaeróbico é curto e intenso, como um sprint.”</em> Pode-se inferir que:", options: ["O exercício aeróbico é mais curto que o anaeróbico","O exercício anaeróbico exige menos intensidade","A duração e a intensidade diferenciam os dois tipos de exercício","Os dois tipos de exercício são idênticos"], correct: 2, explanation: "O texto contrasta os dois tipos: aeróbico é longo e depende de oxigênio; anaeróbico é curto e intenso. Isso mostra que duração e intensidade são as diferenças centrais." },
+  { q: "Leia: <em>“Após exercícios aeróbicos prolongados, muitas pessoas relatam uma sensação de bem-estar e euforia, conhecida como runner's high, associada à liberação de endorfinas.”</em> O objetivo do texto é:", options: ["Explicar uma sensação comum após o exercício e sua causa","Criticar quem pratica corrida","Demonstrar que a corrida é perigosa","Convencer as pessoas a não se exercitarem"], correct: 0, explanation: "O texto explica o fenômeno do runner's high, sua causa (endorfinas) e quando costuma ocorrer. Seu objetivo é informar/explicar, não criticar ou convencer." },
+  { q: "Leia: <em>“O excesso de treino sem recuperação adequada pode levar ao overtraining, quadro caracterizado por queda de desempenho, fadiga constante e alterações de humor.”</em> A ideia principal é:", options: ["Treinar todos os dias é sempre positivo","O overtraining é causado pelo excesso de treino sem descanso e afeta o desempenho","A fadiga é sinal de bom condicionamento","O descanso é desnecessário no esporte"], correct: 1, explanation: "O texto define o overtraining como consequência do excesso de treino sem recuperação, destacando seus efeitos negativos no desempenho e no humor." },
+  { q: "Leia: <em>“As proteínas são essenciais para o reparo e o crescimento muscular após o exercício, embora não sejam a principal fonte de energia durante a atividade física.”</em> Pode-se inferir que:", options: ["As proteínas são a principal fonte de energia no exercício","As proteínas têm papel estrutural e de reparo, não energético principal","Sem proteína não há exercício aeróbico","As proteínas substituem os carboidratos"], correct: 1, explanation: "O texto afirma que as proteínas têm papel de reparo e crescimento, e não são a principal fonte energética. Isso permite inferir sua função estrutural, não energética principal." },
+  { q: "Leia: <em>“Em exercícios de alta intensidade e curta duração, o corpo utiliza prioritariamente o glicogênio muscular como combustível.”</em> De acordo com o texto:", options: ["A gordura é o principal combustível em exercícios curtos e intensos","O carboidrato armazenado nos músculos é a principal fonte de energia em esforços curtos e intensos","O corpo não usa energia em exercícios curtos","A proteína é o combustível principal em sprints"], correct: 1, explanation: "O texto diz que, em exercícios curtos e intensos, o glicogênio muscular (carboidrato) é o combustível prioritário." },
+  { q: "Leia: <em>“Em caso de entorse leve, recomenda-se repouso, aplicação de gelo, compressão e elevação do membro afetado, protocolo conhecido como RICE.”</em> Pode-se inferir que:", options: ["O protocolo RICE busca reduzir inflamação e proteger a região lesionada","Calor é o melhor tratamento imediato para entorse","A massagem forte é a primeira conduta","Deve-se continuar o exercício normalmente"], correct: 0, explanation: "Repouso, gelo, compressão e elevação são medidas que visam reduzir inflamação, edema e proteger a região — isso permite inferir o objetivo do protocolo RICE." },
+  { q: "Leia: <em>“O teste da fala é uma forma simples de avaliar a intensidade do exercício: se a pessoa consegue conversar durante a atividade, o esforço é leve ou moderado; se não consegue, é vigoroso.”</em> A ideia central é:", options: ["A fala é proibida durante o exercício","É possível avaliar a intensidade do exercício por meio da capacidade de falar","Só médicos podem medir a intensidade do exercício","O teste da fala mede a força muscular"], correct: 1, explanation: "O texto apresenta o teste da fala como ferramenta prática para avaliar a intensidade do exercício, com base na capacidade de conversar durante a atividade." },
+  { q: "Leia: <em>“A frequência cardíaca máxima pode ser estimada pela fórmula 220 menos a idade. Esse valor é aproximado e pode variar entre indivíduos.”</em> De acordo com o texto:", options: ["A fórmula é exata para todas as pessoas","A FCmáx é sempre igual para pessoas da mesma idade","A fórmula é uma estimativa, não um valor exato","A FCmáx não pode ser calculada"], correct: 2, explanation: "O texto deixa claro que a fórmula é uma estimativa e que o valor real pode variar entre indivíduos. Portanto, não é exata." },
+  { q: "Leia: <em>“O tempo excessivo de tela recreativa entre adolescentes tem sido associado a pior qualidade de sono e maior risco de sobrepeso.”</em> Pode-se inferir que:", options: ["Reduzir o tempo de tela pode contribuir para melhorar o sono e o peso","Telas não afetam a saúde dos jovens","Sono e peso não têm relação com hábitos","Todo uso de tela é prejudicial"], correct: 0, explanation: "Se o excesso de tela está associado a pior sono e sobrepeso, é razoável inferir que reduzir esse tempo pode melhorar esses aspectos. O texto não diz que todo uso é prejudicial." },
+  { q: "Leia: <em>“Deslocar-se a pé ou de bicicleta para a escola, subir escadas em vez de usar o elevador e carregar compras são exemplos de atividade física utilitária.”</em> A ideia central é:", options: ["Só a academia conta como atividade física","Atividades do dia a dia também são formas de atividade física","Atividade utilitária é menos importante que esporte","Nenhuma dessas ações gasta energia"], correct: 1, explanation: "O texto apresenta exemplos de tarefas cotidianas como formas de atividade física, mostrando que o movimento não se restringe à academia ou ao esporte." },
+  { q: "Leia: <em>“A especialização precoce em um único esporte, com treinos intensos desde a infância, está associada a maior risco de lesões por overuse, burnout e abandono esportivo.”</em> O objetivo principal do texto é:", options: ["Incentivar a especialização precoce","Alertar sobre os riscos da especialização precoce no esporte","Proibir crianças de praticar esportes","Afirmar que só adultos podem competir"], correct: 1, explanation: "O texto alerta sobre os riscos associados à especialização precoce, como lesões, burnout e abandono. Seu objetivo é informar/alertar." },
+  { q: "Leia: <em>“Pesquisas indicam que a prática regular de atividade física pode melhorar atenção, memória de trabalho e humor, contribuindo para o desempenho escolar.”</em> De acordo com o texto:", options: ["Atividade física prejudica o estudo","Atividade física pode favorecer o desempenho escolar por meio de efeitos cognitivos e emocionais","Só o estudo importa para o desempenho","A memória não é afetada pelo exercício"], correct: 1, explanation: "O texto afirma que o exercício pode melhorar atenção, memória e humor, o que contribui para o desempenho escolar." },
+  { q: "Leia: <em>“Agilidade é a capacidade de mudar de direção rapidamente com controle. É uma habilidade importante em esportes coletivos, como futebol e basquete.”</em> Pode-se inferir que:", options: ["A agilidade é irrelevante em esportes coletivos","A agilidade envolve mudanças rápidas de direção e é útil em modalidades que exigem deslocamentos variados","A agilidade só se aplica à corrida de longa distância","A agilidade mede a força máxima"], correct: 1, explanation: "O texto define agilidade e cita esportes coletivos, o que permite inferir que ela é útil em modalidades com mudanças frequentes de direção." },
+  { q: "Leia: <em>“Equilíbrio é a capacidade de manter o corpo estável, tanto parado quanto em movimento. É fundamental em atividades como ioga e ginástica.”</em> A ideia central é:", options: ["Equilíbrio é a capacidade de correr rápido","Equilíbrio envolve estabilidade corporal e é importante em diversas modalidades","Equilíbrio não tem relação com atividades físicas","Equilíbrio só é importante na musculação"], correct: 1, explanation: "O texto define equilíbrio como estabilidade corporal (estática ou dinâmica) e destaca sua importância em modalidades como ioga e ginástica." },
+  { q: "Leia: <em>“O IMC é calculado dividindo o peso pela altura ao quadrado. Apesar de útil como triagem, ele não diferencia massa muscular de gordura.”</em> Pode-se inferir que:", options: ["O IMC é um indicador perfeito da saúde","O IMC tem limitações e deve ser interpretado com cautela","Pessoas musculosas têm IMC baixo","O IMC mede apenas a gordura corporal"], correct: 1, explanation: "O texto reconhece a utilidade do IMC como triagem, mas destaca sua limitação (não diferencia músculo de gordura), o que justifica interpretá-lo com cautela." },
+  { q: "Leia: <em>“Composição corporal é a proporção entre massa magra e massa gorda. Ela é mais informativa sobre a saúde do que o peso isolado.”</em> De acordo com o texto:", options: ["O peso isolado é mais importante que a composição corporal","A composição corporal oferece informações mais relevantes sobre a saúde que o peso isolado","Massa magra e massa gorda são sinônimos","Composição corporal não tem relação com saúde"], correct: 1, explanation: "O texto afirma explicitamente que a composição corporal é mais informativa sobre saúde do que o peso isolado." },
+  { q: "Leia: <em>“A OMS recomenda que adolescentes pratiquem em média 60 minutos diários de atividade física moderada a vigorosa, além de fortalecimento muscular e ósseo ao menos três vezes por semana.”</em> A ideia central é:", options: ["A OMS recomenda pouca atividade física para adolescentes","Existem recomendações específicas de quantidade e tipos de atividade física para adolescentes","Adolescentes não precisam se exercitar","Só a musculação é recomendada"], correct: 1, explanation: "O texto apresenta as recomendações da OMS para adolescentes, mostrando que existem diretrizes específicas de volume e tipo de atividade física." },
+  { q: "Leia: <em>“Atividade física é qualquer movimento corporal produzido pela musculatura esquelética que resulte em gasto energético, incluindo tarefas do dia a dia.”</em> Pode-se inferir que:", options: ["Atividade física se restringe à academia","Atividade física abrange movimentos do cotidiano, não só exercícios formais","Só o esporte é atividade física","Caminhar não é atividade física"], correct: 1, explanation: "O texto define atividade física de forma ampla, incluindo tarefas cotidianas, o que permite inferir que ela não se limita à academia ou ao esporte." },
+  { q: "Leia: <em>“O exercício físico é uma subcategoria da atividade física: é planejado, estruturado e repetitivo, com um objetivo definido, como melhorar a saúde ou o desempenho.”</em> De acordo com o texto:", options: ["Todo exercício físico é atividade física, mas nem toda atividade física é exercício","Todo exercício físico é esporte de competição","Atividade física e exercício físico são sinônimos exatos","Exercício físico não tem objetivo definido"], correct: 0, explanation: "O texto afirma que o exercício é subcategoria da atividade física, ou seja, todo exercício é atividade física, mas nem toda atividade física é exercício." },
+  { q: "Leia: <em>“Qualidade de vida é uma percepção multidimensional que envolve saúde física, bem-estar psicológico, relações sociais, ambiente e autonomia.”</em> A ideia central é:", options: ["Qualidade de vida depende apenas de dinheiro","Qualidade de vida é um conceito amplo e multidimensional","Qualidade de vida é apenas ausência de doença","Qualidade de vida é medida só pelo IMC"], correct: 1, explanation: "O texto define qualidade de vida como percepção multidimensional, envolvendo várias dimensões além da saúde física." },
+  { q: "Leia: <em>“A frequência cardíaca de repouso é medida em condições de calma, geralmente ao acordar. Pessoas bem condicionadas tendem a apresentar valores menores.”</em> Pode-se inferir que:", options: ["Pessoas sedentárias têm FC de repouso menor","O condicionamento físico pode influenciar a FC de repouso","A FC de repouso não varia entre pessoas","A FC de repouso é medida após o exercício"], correct: 1, explanation: "Se pessoas bem condicionadas tendem a ter FC de repouso menor, pode-se inferir que o condicionamento influencia esse valor." },
+  { q: "Leia: <em>“A volta à calma, ao final do exercício, ajuda o corpo a retornar gradualmente ao estado de repouso, reduzindo a frequência cardíaca e prevenindo tonturas.”</em> O objetivo do texto é:", options: ["Criticar a prática de exercícios","Explicar a função da volta à calma","Defender que o aquecimento é desnecessário","Demonstrar que a FC não importa"], correct: 1, explanation: "O texto explica a função da volta à calma: retorno gradual ao repouso, redução da FC e prevenção de tonturas." },
+  { q: "Leia: <em>“Jogar futebol com amigos no fim de semana, dançar ou caminhar no parque são exemplos de atividade física de lazer, praticada no tempo livre por prazer.”</em> Pode-se inferir que:", options: ["Atividade de lazer é obrigatória e sem prazer","Atividades prazerosas no tempo livre também são formas de atividade física","Só esportes de competição são lazer","Lazer não envolve movimento"], correct: 1, explanation: "O texto exemplifica atividades de lazer realizadas por prazer no tempo livre, o que permite inferir que o prazer é um elemento importante dessas práticas." },
+  { q: "Leia: <em>“A atividade física utilitária é aquela realizada como parte das tarefas cotidianas, como deslocar-se a pé ou de bicicleta e subir escadas.”</em> A ideia central é:", options: ["A atividade física só ocorre em academias","Tarefas do dia a dia também geram gasto energético e são formas de atividade física","Atividade utilitária não traz benefícios","Só o esporte é considerado atividade física"], correct: 1, explanation: "O texto mostra que tarefas cotidianas são formas de atividade física utilitária, ampliando o conceito para além da academia." },
+  { q: "Leia: <em>“Carboidratos, proteínas e gorduras são os macronutrientes, responsáveis por fornecer energia e matéria-prima ao corpo.”</em> De acordo com o texto:", options: ["Vitaminas e minerais são macronutrientes","Os macronutrientes incluem carboidratos, proteínas e gorduras","Só as proteínas fornecem energia","Água é um macronutriente"], correct: 1, explanation: "O texto afirma que carboidratos, proteínas e gorduras são os macronutrientes, responsáveis por energia e matéria-prima." },
+  { q: "Leia: <em>“Entorse é a lesão de ligamentos, enquanto distensão é a lesão de músculos ou tendões.”</em> Pode-se inferir que:", options: ["Entorse e distensão são a mesma lesão","Entorse e distensão afetam estruturas diferentes","Ambas atingem apenas os ossos","Distensão afeta ligamentos"], correct: 1, explanation: "O texto diferencia as duas lesões: entorse afeta ligamentos; distensão afeta músculos ou tendões. Logo, afetam estruturas diferentes." },
+  { q: "Leia: <em>“Flexibilidade é a amplitude de movimento disponível em uma articulação. Sua manutenção contribui para a postura e para a prevenção de lesões.”</em> A ideia central é:", options: ["Flexibilidade é a capacidade de levantar peso","Flexibilidade é a amplitude de movimento e traz benefícios posturais e preventivos","Flexibilidade não tem relação com saúde","Flexibilidade é o mesmo que força"], correct: 1, explanation: "O texto define flexibilidade como amplitude de movimento e destaca seus benefícios posturais e preventivos." },
+  { q: "Leia: <em>“Após o treino de força, é recomendado descansar de 24 a 48 horas antes de trabalhar o mesmo grupo muscular, para permitir a recuperação e o crescimento.”</em> Pode-se inferir que:", options: ["Treinar o mesmo grupo muscular todos os dias é ideal","O descanso é parte importante do treinamento de força","O descanso não influencia o ganho de força","Só atletas precisam descansar"], correct: 1, explanation: "O texto recomenda intervalo de 24 a 48 horas para recuperação e crescimento, o que permite inferir que o descanso é parte fundamental do treino." },
+  { q: "Leia: <em>“A prática regular de atividade física tem sido associada à melhora da autoestima, do humor e das relações sociais entre adolescentes.”</em> A ideia central do texto é:", options: ["Atividade física só traz benefícios físicos","Atividade física traz benefícios psicológicos e sociais além dos físicos","Atividade física piora a autoestima","Adolescentes não devem se exercitar"], correct: 1, explanation: "O texto destaca benefícios psicológicos (autoestima, humor) e sociais (relações), mostrando que a atividade física vai além do físico." },
+  { q: "Leia: <em>“A água desempenha papel essencial no organismo: regula a temperatura, transporta nutrientes e lubrifica articulações durante o exercício.”</em> De acordo com o texto:", options: ["A água serve apenas para matar a sede","A água tem múltiplas funções no organismo durante o exercício","A água substitui a alimentação","A água não tem relação com a temperatura corporal"], correct: 1, explanation: "O texto cita várias funções da água: regulação térmica, transporte de nutrientes e lubrificação articular." },
+  { q: "Leia: <em>“Sinais como sede intensa, urina escura, tontura e queda de desempenho podem indicar desidratação durante o exercício.”</em> Pode-se inferir que:", options: ["A desidratação não afeta o desempenho","É possível identificar sinais de desidratação e agir preventivamente","Urina escura é sinal de boa hidratação","Tontura não tem relação com hidratação"], correct: 1, explanation: "Se há sinais observáveis, é possível identificá-los e agir (beber água, interromper esforço) preventivamente. O texto lista esses sinais." },
+  { q: "Leia: <em>“O sistema locomotor é formado por ossos, músculos, cartilagens, tendões, ligamentos e articulações, e é responsável pela sustentação e pelos movimentos do corpo.”</em> A ideia central é:", options: ["O sistema locomotor é formado apenas por ossos","O sistema locomotor é um conjunto de estruturas que sustenta e move o corpo","Músculos não fazem parte do sistema locomotor","O sistema locomotor não tem relação com movimento"], correct: 1, explanation: "O texto define o sistema locomotor como conjunto de estruturas responsável por sustentação e movimento." },
+  { q: "Leia: <em>“Exercícios físicos regulares podem melhorar o humor e reduzir sintomas de ansiedade, pois estimulam a liberação de neurotransmissores como endorfina e serotonina.”</em> De acordo com o texto:", options: ["O exercício não influencia o humor","Há uma explicação biológica para a melhora do humor com exercício","A serotonina não tem relação com humor","Endorfina só é liberada em repouso"], correct: 1, explanation: "O texto explica a melhora do humor pela liberação de neurotransmissores (endorfina, serotonina), oferecendo uma explicação biológica para o efeito." },
+  { q: "Leia: <em>“Estudos sugerem que a atividade física regular pode favorecer a atenção e a memória de trabalho, funções cognitivas importantes para o aprendizado escolar.”</em> Pode-se inferir que:", options: ["Atividade física e cognição são independentes","A atividade física pode ter efeitos positivos sobre funções cognitivas ligadas ao aprendizado","Estudar é a única forma de melhorar a memória","A escola deve eliminar a Educação Física"], correct: 1, explanation: "Se a atividade física favorece atenção e memória de trabalho, pode-se inferir que ela pode ter efeitos positivos no aprendizado escolar." },
+  { q: "Leia: <em>“A prática esportiva coletiva, além dos benefícios físicos, favorece a cooperação, o respeito às regras e a convivência social entre os jovens.”</em> O objetivo do texto é:", options: ["Criticar o esporte coletivo","Destacar benefícios sociais da prática esportiva coletiva","Proibir esportes coletivos na escola","Afirmar que esporte é apenas físico"], correct: 1, explanation: "O texto destaca benefícios sociais (cooperação, respeito, convivência) do esporte coletivo, mostrando que ele vai além do físico." },
+  { q: "Leia: <em>“A prática regular de exercícios exige disciplina e constância; resultados significativos costumam aparecer com o tempo, e não de imediato.”</em> A ideia central é:", options: ["Resultados vêm de imediato com exercício","A constância e a disciplina são importantes para obter resultados com exercício","Exercício não traz resultados","Disciplina não tem relação com exercício"], correct: 1, explanation: "O texto enfatiza a necessidade de disciplina e constância, pois os resultados aparecem com o tempo, não imediatamente." },
+  { q: "Leia: <em>“A Educação Física escolar, além de promover a prática de atividades físicas, contribui para a formação de hábitos saudáveis que podem se manter ao longo da vida.”</em> Pode-se inferir que:", options: ["A Educação Física escolar só serve para competição","A Educação Física escolar pode ter impacto duradouro nos hábitos de saúde dos alunos","Hábitos saudáveis não se formam na escola","A Educação Física é dispensável"], correct: 1, explanation: "Se a Educação Física contribui para a formação de hábitos que podem se manter ao longo da vida, pode-se inferir que ela tem impacto duradouro." },
+  { q: "Leia: <em>“A Educação Física escolar não se resume ao esporte: ela abrange também jogos, danças, ginásticas, lutas e práticas corporais de aventura.”</em> A ideia central é:", options: ["A Educação Física se restringe ao futebol","A Educação Física abrange diversas práticas corporais, além do esporte","Dança não é conteúdo da Educação Física","Só o esporte é importante na escola"], correct: 1, explanation: "O texto afirma que a Educação Física vai além do esporte, abrangendo jogos, danças, ginásticas, lutas e práticas de aventura." },
+  { q: "Leia: <em>“O movimento é uma necessidade do corpo humano: mesmo em pequenas quantidades ao longo do dia, ele contribui para a saúde e o bem-estar.”</em> De acordo com o texto:", options: ["Só grandes volumes de exercício têm efeito","Pequenas quantidades de movimento ao longo do dia já contribuem para a saúde","Movimento não interfere na saúde","Só atletas precisam se mover"], correct: 1, explanation: "O texto afirma que mesmo em pequenas quantidades ao longo do dia, o movimento contribui para saúde e bem-estar." },
+  { q: "Leia: <em>“O descanso e a recuperação são tão importantes quanto o treino: é durante o repouso que o corpo se adapta e se fortalece.”</em> Pode-se inferir que:", options: ["Treinar sem descanso é o ideal","O descanso é parte essencial do processo de treinamento","Descanso não tem relação com desempenho","Só atletas precisam descansar"], correct: 1, explanation: "Se é durante o repouso que o corpo se adapta e fortalece, pode-se inferir que o descanso é parte essencial do treinamento." },
+  { q: "Leia: <em>“A motivação para praticar exercícios pode vir de fatores internos (prazer, bem-estar) ou externos (reconhecimento, recompensa).”</em> A ideia central é:", options: ["Só fatores externos motivam a prática de exercícios","A motivação para o exercício pode ter origens internas e externas","Não existe motivação para exercício","Prazer não é fator motivacional"], correct: 1, explanation: "O texto apresenta dois tipos de motivação: interna (prazer, bem-estar) e externa (reconhecimento, recompensa)." },
+  { q: "Leia: <em>“Criar o hábito de se exercitar desde a adolescência aumenta a chance de manter uma vida ativa na fase adulta.”</em> O objetivo do texto é:", options: ["Desestimular a prática de exercícios na adolescência","Incentivar a criação de hábitos de exercício desde cedo","Afirmar que hábitos não se formam na adolescência","Defender que só adultos devem se exercitar"], correct: 1, explanation: "O texto afirma que criar o hábito desde a adolescência aumenta a chance de manter uma vida ativa na fase adulta — logo, incentiva a criação de hábitos desde cedo." }
 ];
 
 /* =========================================================
@@ -1091,18 +344,12 @@ let current = 0;
 let score = 0;
 let answered = false;
 let userAnswers = [];
-let quizFinished = true; // true enquanto estiver na tela inicial ou no resultado
+let quizFinished = true;
 let studentInfo = { nome: "", serie: "", turma: "" };
 
-let fraudTotal = 0;
-let tabSwitchCount = 0;
-let browserBackCount = 0;
-let devToolsCount = 0;
-let copyPasteCount = 0;
-
+let fraudTotal = 0, tabSwitchCount = 0, browserBackCount = 0, devToolsCount = 0, copyPasteCount = 0;
 const letters = ["A", "B", "C", "D"];
 
-/* Elementos */
 const elCounter     = document.getElementById("counter");
 const elScoreLive   = document.getElementById("scoreLive");
 const elProgressBar = document.getElementById("progressBar");
@@ -1117,9 +364,6 @@ const elToast       = document.getElementById("toast");
 const elAntiFraudBanner = document.getElementById("antiFraudBanner");
 const elHeaderSubtitle  = document.getElementById("headerSubtitle");
 
-/* =========================================================
-   SORTEIO ALEATÓRIO (Fisher-Yates)
-   ========================================================= */
 function shuffle(array) {
   const arr = array.slice();
   for (let i = arr.length - 1; i > 0; i--) {
@@ -1128,15 +372,10 @@ function shuffle(array) {
   }
   return arr;
 }
-
 function pickQuestions() {
-  const shuffled = shuffle(questionBank);
-  return shuffled.slice(0, QTD_QUESTOES_POR_SESSAO);
+  return shuffle(questionBank).slice(0, QTD_QUESTOES_POR_SESSAO);
 }
 
-/* =========================================================
-   TOAST
-   ========================================================= */
 let toastTimer = null;
 function showToast(msg) {
   elToast.textContent = msg;
@@ -1144,7 +383,6 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => elToast.classList.remove("show"), 3500);
 }
-
 function registerFraud(reason) {
   if (quizFinished) return;
   fraudTotal++;
@@ -1152,9 +390,7 @@ function registerFraud(reason) {
   showToast(`⚠️ ${reason}. Tentativa registrada (${fraudTotal}).`);
 }
 
-/* =========================================================
-   🔒 ANTI-FRAUDE
-   ========================================================= */
+/* ---------- ANTI-FRAUDE ---------- */
 history.pushState(null, "", location.href);
 window.addEventListener("popstate", () => {
   if (quizFinished) return;
@@ -1162,61 +398,41 @@ window.addEventListener("popstate", () => {
   registerFraud("Tentativa de voltar/avançar no navegador");
   history.pushState(null, "", location.href);
 });
-
 window.addEventListener("beforeunload", (e) => {
   if (quizFinished) return;
-  e.preventDefault();
-  e.returnValue = "";
-  return "";
+  e.preventDefault(); e.returnValue = ""; return "";
 });
-
 document.addEventListener("contextmenu", (e) => {
   if (quizFinished) return;
   e.preventDefault();
   registerFraud("Clique com o botão direito bloqueado");
 });
-
 document.addEventListener("keydown", (e) => {
   if (quizFinished) return;
   const k = e.key.toUpperCase();
-  const isDevTools =
-    k === "F12" ||
-    (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(k));
-  const isForbidden =
-    (e.ctrlKey && ["U", "S", "P", "R"].includes(k)) || k === "F5";
+  const isDevTools = k === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(k));
+  const isForbidden = (e.ctrlKey && ["U","S","P","R"].includes(k)) || k === "F5";
   if (isDevTools || isForbidden) {
-    e.preventDefault();
-    devToolsCount++;
+    e.preventDefault(); devToolsCount++;
     registerFraud("Tentativa de abrir ferramentas/atalho proibido");
     return false;
   }
 });
-
-["copy", "paste", "cut"].forEach((evt) => {
+["copy","paste","cut"].forEach((evt) => {
   document.addEventListener(evt, (e) => {
     if (quizFinished) return;
-    e.preventDefault();
-    copyPasteCount++;
+    e.preventDefault(); copyPasteCount++;
     registerFraud(`Ação de "${evt}" bloqueada`);
   });
 });
-
 document.addEventListener("visibilitychange", () => {
   if (quizFinished) return;
-  if (document.hidden) {
-    tabSwitchCount++;
-  } else if (tabSwitchCount > 0) {
-    registerFraud(`Você saiu da página (${tabSwitchCount}x). Isso foi registrado.`);
-  }
+  if (document.hidden) tabSwitchCount++;
+  else if (tabSwitchCount > 0) registerFraud(`Você saiu da página (${tabSwitchCount}x). Isso foi registrado.`);
 });
+document.addEventListener("dragstart", (e) => { if (!quizFinished) e.preventDefault(); });
 
-document.addEventListener("dragstart", (e) => {
-  if (!quizFinished) e.preventDefault();
-});
-
-/* =========================================================
-   FORMULÁRIO DE IDENTIFICAÇÃO
-   ========================================================= */
+/* ---------- FORMULÁRIO DE IDENTIFICAÇÃO ---------- */
 const studentForm  = document.getElementById("studentForm");
 const studentName  = document.getElementById("studentName");
 const studentSerie = document.getElementById("studentSerie");
@@ -1225,65 +441,41 @@ const formError    = document.getElementById("formError");
 
 studentForm.addEventListener("submit", (e) => {
   e.preventDefault();
-
   const nome  = studentName.value.trim();
   const serie = studentSerie.value.trim();
   const turma = studentTurma.value.trim();
-
   if (nome.length < 3 || !serie || turma.length < 1) {
     formError.hidden = false;
     return;
   }
-
   formError.hidden = true;
   studentInfo = { nome, serie, turma };
-
-  // Inicia o quiz
   startQuiz();
 });
 
 function startQuiz() {
   questions = pickQuestions();
-  current = 0;
-  score = 0;
-  userAnswers = [];
-  answered = false;
-  quizFinished = false;
+  current = 0; score = 0; userAnswers = []; answered = false; quizFinished = false;
+  fraudTotal = 0; tabSwitchCount = 0; browserBackCount = 0; devToolsCount = 0; copyPasteCount = 0;
 
-  // Reseta anti-fraude para a nova sessão
-  fraudTotal = 0;
-  tabSwitchCount = 0;
-  browserBackCount = 0;
-  devToolsCount = 0;
-  copyPasteCount = 0;
-
-  // Atualiza cabeçalho com o aluno
-  elHeaderSubtitle.textContent =
-    `Aluno: ${studentInfo.nome} · ${studentInfo.serie} · Turma ${studentInfo.turma}`;
-
-  // Mostra quiz, esconde tela inicial e resultado
+  elHeaderSubtitle.textContent = `Aluno: ${studentInfo.nome} · ${studentInfo.serie} · Turma ${studentInfo.turma}`;
   elStartScreen.hidden = true;
   elResult.hidden = true;
   elQuiz.hidden = false;
   elAntiFraudBanner.hidden = false;
   elProgressBar.style.width = "0%";
-
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* =========================================================
-   RENDERIZAR QUESTÃO
-   ========================================================= */
+/* ---------- RENDERIZAR ---------- */
 function renderQuestion() {
   answered = false;
   const item = questions[current];
-
   elCounter.textContent = `Questão ${current + 1} de ${questions.length}`;
   elScoreLive.textContent = `Acertos: ${score}`;
   elProgressBar.style.width = `${(current / questions.length) * 100}%`;
-
-  elQuestion.textContent = item.q;
+  elQuestion.innerHTML = item.q;
   elOptions.innerHTML = "";
 
   item.options.forEach((opt, i) => {
@@ -1299,15 +491,12 @@ function renderQuestion() {
   elFeedback.hidden = true;
   elFeedback.className = "feedback";
   elNextBtn.hidden = true;
-  elNextBtn.textContent = (current === questions.length - 1)
-    ? "Ver resultado 🏁"
-    : "Próxima questão →";
+  elNextBtn.textContent = (current === questions.length - 1) ? "Ver resultado 🏁" : "Próxima questão →";
 }
 
 function selectOption(index) {
   if (answered) return;
   answered = true;
-
   const item = questions[current];
   const isCorrect = index === item.correct;
   const buttons = elOptions.querySelectorAll(".option");
@@ -1326,10 +515,8 @@ function selectOption(index) {
     elFeedback.innerHTML = `<strong>✅ Resposta correta!</strong>${item.explanation}`;
   } else {
     elFeedback.className = "feedback no";
-    elFeedback.innerHTML =
-      `<strong>❌ Resposta incorreta.</strong>Alternativa correta: <b>${letters[item.correct]}) ${item.options[item.correct]}</b><br>${item.explanation}`;
+    elFeedback.innerHTML = `<strong>❌ Resposta incorreta.</strong>Alternativa correta: <b>${letters[item.correct]}) ${item.options[item.correct]}</b><br>${item.explanation}`;
   }
-
   elFeedback.hidden = false;
   elScoreLive.textContent = `Acertos: ${score}`;
   elNextBtn.hidden = false;
@@ -1337,17 +524,11 @@ function selectOption(index) {
 }
 
 elNextBtn.addEventListener("click", () => {
-  if (current < questions.length - 1) {
-    current++;
-    renderQuestion();
-  } else {
-    showResult();
-  }
+  if (current < questions.length - 1) { current++; renderQuestion(); }
+  else showResult();
 });
 
-/* =========================================================
-   RESULTADO
-   ========================================================= */
+/* ---------- RESULTADO ---------- */
 function showResult() {
   quizFinished = true;
   elQuiz.hidden = true;
@@ -1357,11 +538,9 @@ function showResult() {
   const total = questions.length;
   const percent = Math.round((score / total) * 100);
 
-  // Card de identificação do aluno no resultado
   document.getElementById("studentCardName").textContent  = studentInfo.nome;
   document.getElementById("studentCardSerie").textContent = studentInfo.serie;
   document.getElementById("studentCardTurma").textContent = studentInfo.turma;
-
   document.getElementById("scoreValue").textContent = `${score}/${total}`;
   document.getElementById("scorePercent").textContent = `${percent}%`;
 
@@ -1371,8 +550,7 @@ function showResult() {
   const anim = setInterval(() => {
     deg += 6;
     if (deg >= target) { deg = target; clearInterval(anim); }
-    circle.style.background =
-      `conic-gradient(${percent >= 60 ? "#38ef7d" : percent >= 40 ? "#fbbf24" : "#ef4444"} ${deg}deg, #e6ecf1 ${deg}deg)`;
+    circle.style.background = `conic-gradient(${percent >= 60 ? "#38ef7d" : percent >= 40 ? "#fbbf24" : "#ef4444"} ${deg}deg, #e6ecf1 ${deg}deg)`;
   }, 12);
 
   let title = "", msg = "";
@@ -1390,9 +568,7 @@ function showResult() {
     report.innerHTML = "✅ Nenhuma tentativa de fraude registrada. Parabéns pela integridade!";
   } else {
     report.className = "fraud-report";
-    report.innerHTML =
-      `⚠️ Monitoramento anti-fraude: <b>${fraudTotal}</b> tentativa(s) registrada(s).<br>` +
-      `<small>Saídas da página: ${tabSwitchCount} · Botão voltar: ${browserBackCount} · Atalhos proibidos: ${devToolsCount} · Copiar/colar: ${copyPasteCount}</small>`;
+    report.innerHTML = `⚠️ Monitoramento anti-fraude: <b>${fraudTotal}</b> tentativa(s) registrada(s).<br><small>Saídas da página: ${tabSwitchCount} · Botão voltar: ${browserBackCount} · Atalhos proibidos: ${devToolsCount} · Copiar/colar: ${copyPasteCount}</small>`;
   }
 
   const list = document.getElementById("reviewList");
@@ -1413,82 +589,46 @@ function showResult() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* =========================================================
-   REFAZER COM SENHA
-   ========================================================= */
+/* ---------- REFAZER COM SENHA ---------- */
 const passwordModal = document.getElementById("passwordModal");
 const passwordInput = document.getElementById("passwordInput");
 const passwordError = document.getElementById("passwordError");
 
 document.getElementById("restartBtn").addEventListener("click", () => {
-  passwordInput.value = "";
-  passwordError.hidden = true;
-  passwordModal.hidden = false;
+  passwordInput.value = ""; passwordError.hidden = true; passwordModal.hidden = false;
   setTimeout(() => passwordInput.focus(), 100);
 });
-
-document.getElementById("cancelPasswordBtn").addEventListener("click", () => {
-  passwordModal.hidden = true;
-});
-
+document.getElementById("cancelPasswordBtn").addEventListener("click", () => { passwordModal.hidden = true; });
 document.getElementById("confirmPasswordBtn").addEventListener("click", () => {
-  if (passwordInput.value === SENHA_PROFESSOR) {
-    passwordModal.hidden = true;
-    backToStart();
-  } else {
-    passwordError.hidden = false;
-    passwordInput.value = "";
-    passwordInput.focus();
-  }
+  if (passwordInput.value === SENHA_PROFESSOR) { passwordModal.hidden = true; backToStart(); }
+  else { passwordError.hidden = false; passwordInput.value = ""; passwordInput.focus(); }
 });
-
 passwordInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") document.getElementById("confirmPasswordBtn").click();
 });
 
-/* =========================================================
-   VOLTAR À TELA DE IDENTIFICAÇÃO (com dados preenchidos)
-   ========================================================= */
 function backToStart() {
   quizFinished = true;
-
-  // Pré-preenche com os dados anteriores
   studentName.value  = studentInfo.nome;
   studentSerie.value = studentInfo.serie;
   studentTurma.value = studentInfo.turma;
-
-  // Reseta estado
-  current = 0;
-  score = 0;
-  userAnswers = [];
-  answered = false;
-
-  fraudTotal = 0;
-  tabSwitchCount = 0;
-  browserBackCount = 0;
-  devToolsCount = 0;
-  copyPasteCount = 0;
-
+  current = 0; score = 0; userAnswers = []; answered = false;
+  fraudTotal = 0; tabSwitchCount = 0; browserBackCount = 0; devToolsCount = 0; copyPasteCount = 0;
   elResult.hidden = true;
   elQuiz.hidden = true;
   elStartScreen.hidden = false;
   elAntiFraudBanner.hidden = true;
   elProgressBar.style.width = "0%";
   elHeaderSubtitle.textContent = "Educação Física – Ensino Médio · 20 questões";
-
   studentName.focus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* =========================================================
-   INICIAR
-   ========================================================= */
-// Tela inicial visível por padrão; quiz e resultado ocultos
+/* ---------- INICIAR ---------- */
 elStartScreen.hidden = false;
 elQuiz.hidden = true;
 elResult.hidden = true;
 elAntiFraudBanner.hidden = true;
-
 studentName.focus();
 </script>
 </body>
