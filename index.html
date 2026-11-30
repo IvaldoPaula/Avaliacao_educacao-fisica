@@ -50,6 +50,73 @@
     letter-spacing: .2px;
   }
 
+  /* ---------- Tela de identificação ---------- */
+  #startScreen { padding: 30px 28px 34px; }
+  .start-hero {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .start-hero .icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .start-hero h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #14232e;
+    margin-bottom: 6px;
+  }
+  .start-hero p {
+    font-size: .9rem;
+    color: #5b6b7a;
+    line-height: 1.5;
+  }
+
+  .start-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #33475a;
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e2e9ef;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-family: inherit;
+    color: #1a2b38;
+    outline: none;
+    background: #f7fafc;
+    transition: border-color .2s, background .2s;
+  }
+  .form-input:focus, .form-select:focus {
+    border-color: #38ef7d;
+    background: #fff;
+  }
+  .form-input::placeholder { color: #98a8b5; }
+
+  .form-error {
+    color: #ef4444;
+    font-size: .82rem;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 4px;
+  }
+  .form-error[hidden] { display: none; }
+
+  /* ---------- Barra de progresso ---------- */
   .progress-wrap { padding: 16px 28px 0; }
   .progress-info {
     display: flex;
@@ -172,6 +239,44 @@
   .btn-row { display: flex; justify-content: flex-end; margin-top: 20px; gap: 10px; }
 
   #result { padding: 30px 28px 34px; text-align: center; }
+
+  /* ---------- Card de identificação no resultado ---------- */
+  .student-card {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1px solid #bae6fd;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin: 0 auto 22px;
+    max-width: 480px;
+    text-align: left;
+  }
+  .student-card .label {
+    font-size: .7rem;
+    font-weight: 800;
+    color: #0369a1;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 6px;
+  }
+  .student-card .name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #14232e;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+  .student-card .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: .88rem;
+    color: #33475a;
+  }
+  .student-card .details span b {
+    color: #0369a1;
+    font-weight: 800;
+  }
 
   .score-circle {
     width: 168px;
@@ -324,11 +429,12 @@
   [hidden] { display: none !important; }
 
   @media (max-width: 560px) {
-    header, main, #result, .progress-wrap { padding-left: 18px; padding-right: 18px; }
+    header, main, #result, .progress-wrap, #startScreen { padding-left: 18px; padding-right: 18px; }
     .question-text { font-size: 1rem; }
     .option { font-size: .9rem; padding: 12px 14px; }
     .btn { width: 100%; }
     .modal-actions { flex-direction: column; }
+    .student-card .details { flex-direction: column; gap: 4px; }
   }
 </style>
 </head>
@@ -338,14 +444,48 @@
 
   <header>
     <h1>Bem-estar, Qualidade de Vida e Atividade Física</h1>
-    <p>Educação Física – Ensino Médio · <span id="headerInfo">20 questões sorteadas</span></p>
+    <p id="headerSubtitle">Educação Física – Ensino Médio · 20 questões</p>
   </header>
 
-  <div class="anti-fraud-banner" id="antiFraudBanner">
+  <div class="anti-fraud-banner" id="antiFraudBanner" hidden>
     🔒 Modo seguro ativo · Não saia da página nem volte questões durante o questionário
   </div>
 
-  <div id="quiz">
+  <!-- ===== TELA INICIAL — IDENTIFICAÇÃO ===== -->
+  <div id="startScreen">
+    <div class="start-hero">
+      <div class="icon">📝</div>
+      <h2>Identificação do Aluno</h2>
+      <p>Preencha seus dados para iniciar o questionário.</p>
+    </div>
+
+    <form class="start-form" id="studentForm" novalidate>
+      <div class="form-group">
+        <label for="studentName">Nome completo</label>
+        <input type="text" id="studentName" class="form-input" placeholder="Ex.: João Pedro Silva" maxlength="80" autocomplete="off" required>
+      </div>
+      <div class="form-group">
+        <label for="studentSerie">Série</label>
+        <select id="studentSerie" class="form-select" required>
+          <option value="">Selecione a série...</option>
+          <option value="1º ano">1º ano</option>
+          <option value="2º ano">2º ano</option>
+          <option value="3º ano">3º ano</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="studentTurma">Turma</label>
+        <input type="text" id="studentTurma" class="form-input" placeholder="Ex.: A, B, C..." maxlength="10" autocomplete="off" required>
+      </div>
+
+      <p class="form-error" id="formError" hidden>Preencha todos os campos corretamente.</p>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:8px;">Iniciar questionário →</button>
+    </form>
+  </div>
+
+  <!-- ===== QUESTIONÁRIO ===== -->
+  <div id="quiz" hidden>
     <div class="progress-wrap">
       <div class="progress-info">
         <span id="counter">Questão 1 de 20</span>
@@ -366,7 +506,18 @@
     </main>
   </div>
 
+  <!-- ===== RESULTADO ===== -->
   <div id="result" hidden>
+    <!-- Card de identificação -->
+    <div class="student-card" id="studentCard">
+      <div class="label">Aluno</div>
+      <div class="name" id="studentCardName"></div>
+      <div class="details">
+        <span>Série: <b id="studentCardSerie"></b></span>
+        <span>Turma: <b id="studentCardTurma"></b></span>
+      </div>
+    </div>
+
     <div class="score-circle" id="scoreCircle">
       <span class="score-value" id="scoreValue">0/20</span>
       <span class="score-label" id="scorePercent">0%</span>
@@ -403,7 +554,7 @@
    ⚙️ CONFIGURAÇÃO
    ========================================================= */
 const SENHA_PROFESSOR = "professor2024"; // <-- ALTERE AQUI
-const QTD_QUESTOES_POR_SESSAO = 20;       // Quantas questões sortear
+const QTD_QUESTOES_POR_SESSAO = 20;
 
 /* =========================================================
    BANCO DE QUESTÕES — 70 QUESTÕES
@@ -935,12 +1086,13 @@ const questionBank = [
 /* =========================================================
    ESTADO
    ========================================================= */
-let questions = [];      // as 20 sorteadas nesta sessão
+let questions = [];
 let current = 0;
 let score = 0;
 let answered = false;
 let userAnswers = [];
-let quizFinished = false;
+let quizFinished = true; // true enquanto estiver na tela inicial ou no resultado
+let studentInfo = { nome: "", serie: "", turma: "" };
 
 let fraudTotal = 0;
 let tabSwitchCount = 0;
@@ -960,9 +1112,10 @@ const elFeedback    = document.getElementById("feedback");
 const elNextBtn     = document.getElementById("nextBtn");
 const elQuiz        = document.getElementById("quiz");
 const elResult      = document.getElementById("result");
+const elStartScreen = document.getElementById("startScreen");
 const elToast       = document.getElementById("toast");
 const elAntiFraudBanner = document.getElementById("antiFraudBanner");
-const elHeaderInfo  = document.getElementById("headerInfo");
+const elHeaderSubtitle  = document.getElementById("headerSubtitle");
 
 /* =========================================================
    SORTEIO ALEATÓRIO (Fisher-Yates)
@@ -1062,7 +1215,65 @@ document.addEventListener("dragstart", (e) => {
 });
 
 /* =========================================================
-   RENDERIZAR
+   FORMULÁRIO DE IDENTIFICAÇÃO
+   ========================================================= */
+const studentForm  = document.getElementById("studentForm");
+const studentName  = document.getElementById("studentName");
+const studentSerie = document.getElementById("studentSerie");
+const studentTurma = document.getElementById("studentTurma");
+const formError    = document.getElementById("formError");
+
+studentForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const nome  = studentName.value.trim();
+  const serie = studentSerie.value.trim();
+  const turma = studentTurma.value.trim();
+
+  if (nome.length < 3 || !serie || turma.length < 1) {
+    formError.hidden = false;
+    return;
+  }
+
+  formError.hidden = true;
+  studentInfo = { nome, serie, turma };
+
+  // Inicia o quiz
+  startQuiz();
+});
+
+function startQuiz() {
+  questions = pickQuestions();
+  current = 0;
+  score = 0;
+  userAnswers = [];
+  answered = false;
+  quizFinished = false;
+
+  // Reseta anti-fraude para a nova sessão
+  fraudTotal = 0;
+  tabSwitchCount = 0;
+  browserBackCount = 0;
+  devToolsCount = 0;
+  copyPasteCount = 0;
+
+  // Atualiza cabeçalho com o aluno
+  elHeaderSubtitle.textContent =
+    `Aluno: ${studentInfo.nome} · ${studentInfo.serie} · Turma ${studentInfo.turma}`;
+
+  // Mostra quiz, esconde tela inicial e resultado
+  elStartScreen.hidden = true;
+  elResult.hidden = true;
+  elQuiz.hidden = false;
+  elAntiFraudBanner.hidden = false;
+  elProgressBar.style.width = "0%";
+
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   RENDERIZAR QUESTÃO
    ========================================================= */
 function renderQuestion() {
   answered = false;
@@ -1146,6 +1357,11 @@ function showResult() {
   const total = questions.length;
   const percent = Math.round((score / total) * 100);
 
+  // Card de identificação do aluno no resultado
+  document.getElementById("studentCardName").textContent  = studentInfo.nome;
+  document.getElementById("studentCardSerie").textContent = studentInfo.serie;
+  document.getElementById("studentCardTurma").textContent = studentInfo.turma;
+
   document.getElementById("scoreValue").textContent = `${score}/${total}`;
   document.getElementById("scorePercent").textContent = `${percent}%`;
 
@@ -1218,7 +1434,7 @@ document.getElementById("cancelPasswordBtn").addEventListener("click", () => {
 document.getElementById("confirmPasswordBtn").addEventListener("click", () => {
   if (passwordInput.value === SENHA_PROFESSOR) {
     passwordModal.hidden = true;
-    resetQuiz();
+    backToStart();
   } else {
     passwordError.hidden = false;
     passwordInput.value = "";
@@ -1231,15 +1447,21 @@ passwordInput.addEventListener("keydown", (e) => {
 });
 
 /* =========================================================
-   RESETAR (novo sorteio)
+   VOLTAR À TELA DE IDENTIFICAÇÃO (com dados preenchidos)
    ========================================================= */
-function resetQuiz() {
-  questions = pickQuestions();
+function backToStart() {
+  quizFinished = true;
+
+  // Pré-preenche com os dados anteriores
+  studentName.value  = studentInfo.nome;
+  studentSerie.value = studentInfo.serie;
+  studentTurma.value = studentInfo.turma;
+
+  // Reseta estado
   current = 0;
   score = 0;
   userAnswers = [];
   answered = false;
-  quizFinished = false;
 
   fraudTotal = 0;
   tabSwitchCount = 0;
@@ -1248,20 +1470,26 @@ function resetQuiz() {
   copyPasteCount = 0;
 
   elResult.hidden = true;
-  elQuiz.hidden = false;
-  elAntiFraudBanner.hidden = false;
+  elQuiz.hidden = true;
+  elStartScreen.hidden = false;
+  elAntiFraudBanner.hidden = true;
   elProgressBar.style.width = "0%";
+  elHeaderSubtitle.textContent = "Educação Física – Ensino Médio · 20 questões";
 
-  renderQuestion();
+  studentName.focus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* =========================================================
    INICIAR
    ========================================================= */
-questions = pickQuestions();
-elHeaderInfo.textContent = `${questions.length} questões sorteadas`;
-renderQuestion();
+// Tela inicial visível por padrão; quiz e resultado ocultos
+elStartScreen.hidden = false;
+elQuiz.hidden = true;
+elResult.hidden = true;
+elAntiFraudBanner.hidden = true;
+
+studentName.focus();
 </script>
 </body>
 </html>
