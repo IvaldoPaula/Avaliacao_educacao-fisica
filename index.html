@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário – Bem-estar, Qualidade de Vida e Atividade Física</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #1a1a1a;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 800px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+
+  /* ---------- Cabeçalho ---------- */
+  header {
+    background: linear-gradient(120deg, #11998e, #38ef7d);
+    color: #fff;
+    padding: 24px 28px 20px;
+  }
+  header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  header p {
+    font-size: .85rem;
+    opacity: .92;
+    margin-top: 6px;
+  }
+
+  /* ---------- Barra de progresso ---------- */
+  .progress-wrap {
+    padding: 16px 28px 0;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #5b6b7a;
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 10px;
+    background: #e6ecf1;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #11998e, #38ef7d);
+    border-radius: 99px;
+    transition: width .45s ease;
+  }
+
+  /* ---------- Área da questão ---------- */
+  main { padding: 22px 28px 28px; }
+
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #14232e;
+    margin-bottom: 18px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    background: #f7fafc;
+    border: 2px solid #e2e9ef;
+    border-radius: 12px;
+    font-size: .95rem;
+    font-family: inherit;
+    color: #1a2b38;
+    cursor: pointer;
+    transition: all .18s ease;
+  }
+  .option:hover:not(:disabled) {
+    border-color: #38ef7d;
+    background: #f0fdf6;
+    transform: translateX(3px);
+  }
+  .option:disabled { cursor: default; }
+
+  .option .letter {
+    flex: 0 0 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbe6ee;
+    color: #33475a;
+    font-weight: 700;
+    border-radius: 50%;
+    font-size: .85rem;
+    transition: all .18s ease;
+  }
+
+  .option.correct {
+    background: #e7fbef;
+    border-color: #22c55e;
+  }
+  .option.correct .letter { background: #22c55e; color: #fff; }
+
+  .option.wrong {
+    background: #fdecec;
+    border-color: #ef4444;
+  }
+  .option.wrong .letter { background: #ef4444; color: #fff; }
+
+  .option.faded { opacity: .55; }
+
+  /* ---------- Feedback ---------- */
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: .9rem;
+    line-height: 1.5;
+    border-left: 5px solid;
+    animation: fadeIn .25s ease;
+  }
+  .feedback.ok  { background: #e7fbef; border-color: #22c55e; color: #14663a; }
+  .feedback.no  { background: #fdecec; border-color: #ef4444; color: #8c2020; }
+  .feedback strong { display: block; margin-bottom: 4px; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    display: inline-block;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 26px;
+    font-size: .95rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(120deg, #11998e, #38ef7d);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(17,153,142,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(17,153,142,.45); }
+
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  /* ---------- Resultado ---------- */
+  #result { padding: 30px 28px 34px; text-align: center; }
+
+  .score-circle {
+    width: 168px;
+    height: 168px;
+    margin: 6px auto 20px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(#38ef7d 0deg, #e6ecf1 0deg);
+    position: relative;
+  }
+  .score-circle::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .score-circle span { position: relative; z-index: 1; }
+  .score-value { font-size: 2.2rem; font-weight: 800; color: #14232e; line-height: 1; }
+  .score-label { font-size: .78rem; color: #5b6b7a; font-weight: 600; margin-top: 4px; }
+
+  .result-title { font-size: 1.3rem; font-weight: 800; color: #14232e; margin-bottom: 8px; }
+  .result-msg { font-size: .95rem; color: #4a5b69; line-height: 1.6; max-width: 560px; margin: 0 auto 22px; }
+
+  .review {
+    text-align: left;
+    margin: 26px 0 22px;
+    border: 1px solid #e2e9ef;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .review summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    background: #f7fafc;
+    font-weight: 700;
+    font-size: .9rem;
+    color: #33475a;
+    list-style: none;
+  }
+  .review summary::-webkit-details-marker { display: none; }
+  .review summary::before { content: "▸ "; color: #11998e; }
+  .review[open] summary::before { content: "▾ "; }
+
+  .review-item {
+    padding: 12px 16px;
+    border-top: 1px solid #eef3f7;
+    font-size: .85rem;
+    line-height: 1.5;
+  }
+  .review-item .rq { font-weight: 700; color: #14232e; margin-bottom: 4px; }
+  .review-item .ra { color: #8c2020; }
+  .review-item .rc { color: #14663a; font-weight: 600; }
+  .review-item .tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag.ok { background: #e7fbef; color: #14663a; }
+  .tag.no { background: #fdecec; color: #8c2020; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 560px) {
+    header, main, #result, .progress-wrap { padding-left: 18px; padding-right: 18px; }
+    .question-text { font-size: 1rem; }
+    .option { font-size: .9rem; padding: 12px 14px; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Bem-estar, Qualidade de Vida e Atividade Física</h1>
+    <p>Educação Física – Ensino Médio · 20 questões</p>
+  </header>
+
+  <!-- ===== QUESTIONÁRIO ===== -->
+  <div id="quiz">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="counter">Questão 1 de 20</span>
+        <span id="scoreLive">Acertos: 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <main>
+      <p class="question-text" id="questionText"></p>
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback" hidden></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="nextBtn" hidden>Próxima questão →</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== RESULTADO ===== -->
+  <div id="result" hidden>
+    <div class="score-circle" id="scoreCircle">
+      <span class="score-value" id="scoreValue">0/20</span>
+      <span class="score-label" id="scorePercent">0%</span>
+    </div>
+
+    <h2 class="result-title" id="resultTitle"></h2>
+    <p class="result-msg" id="resultMsg"></p>
+
+    <details class="review">
+      <summary>Ver revisão das questões</summary>
+      <div id="reviewList"></div>
+    </details>
+
+    <button class="btn btn-primary" id="restartBtn">Refazer o questionário ↻</button>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   BANCO DE QUESTÕES
+   ========================================================= */
+const questions = [
+  {
+    q: "O que é atividade física?",
+    options: [
+      "Qualquer movimento corporal produzido pelos músculos que resulte em gasto energético",
+      "Somente os treinos realizados em academias",
+      "Apenas esportes de competição de alto rendimento",
+      "Exercícios feitos exclusivamente com um personal trainer"
+    ],
+    correct: 0,
+    explanation: "Atividade física é qualquer movimento corporal produzido pela musculatura esquelética que gere gasto energético — vale caminhar, subir escadas, dançar, brincar ou praticar um esporte."
+  },
+  {
+    q: "O que diferencia o exercício físico da atividade física em geral?",
+    options: [
+      "O exercício físico só pode ser praticado dentro da escola",
+      "O exercício é planejado, estruturado e repetitivo, com objetivo definido",
+      "O exercício não gera gasto energético",
+      "O exercício envolve apenas alongamentos"
+    ],
+    correct: 1,
+    explanation: "O exercício físico é uma subcategoria da atividade física: é planejado, estruturado, repetitivo e tem um objetivo (melhorar a aptidão física, a saúde ou o desempenho)."
+  },
+  {
+    q: "Segundo a Organização Mundial da Saúde (OMS), quantos minutos diários de atividade física moderada a vigorosa são recomendados para adolescentes de 5 a 17 anos?",
+    options: ["15 minutos", "30 minutos", "60 minutos", "120 minutos"],
+    correct: 2,
+    explanation: "A OMS recomenda em média 60 minutos por dia de atividade física moderada a vigorosa, incluindo atividades aeróbicas e de fortalecimento muscular e ósseo ao menos 3 vezes por semana."
+  },
+  {
+    q: "O conceito de qualidade de vida está mais bem descrito como:",
+    options: [
+      "Apenas a ausência de doenças",
+      "Apenas a condição financeira e o poder de consumo",
+      "Apenas o desempenho esportivo do indivíduo",
+      "A percepção do indivíduo sobre seu bem-estar físico, mental, social e ambiental"
+    ],
+    correct: 3,
+    explanation: "Qualidade de vida é uma percepção multidimensional: envolve saúde física, bem-estar psicológico, relações sociais, ambiente e autonomia — não apenas a ausência de doença."
+  },
+  {
+    q: "Sedentarismo é caracterizado por:",
+    options: [
+      "Praticar exercícios três vezes por semana",
+      "Pouca ou nenhuma atividade física regular, com muito tempo sentado ou em telas",
+      "Treinar em excesso sem orientação",
+      "Caminhar todos os dias até a escola"
+    ],
+    correct: 1,
+    explanation: "Sedentarismo é a falta de atividade física regular. Mesmo quem treina pode ter comportamento sedentário se passar muitas horas sentado."
+  },
+  {
+    q: "Qual das alternativas NÃO é um benefício da prática regular de atividade física?",
+    options: [
+      "Melhora da saúde cardiovascular",
+      "Redução do estresse e da ansiedade",
+      "Aumento do risco de doenças crônicas não transmissíveis",
+      "Fortalecimento de músculos e ossos"
+    ],
+    correct: 2,
+    explanation: "A atividade física regular REDUZ o risco de doenças crônicas (hipertensão, diabetes tipo 2, obesidade, entre outras)."
+  },
+  {
+    q: "Para que serve o aquecimento antes do exercício?",
+    options: [
+      "Para substituir o treino principal",
+      "Para emagrecer rapidamente",
+      "Para alongar ao máximo sem preparo prévio",
+      "Para elevar a temperatura corporal e preparar músculos e articulações, reduzindo o risco de lesões"
+    ],
+    correct: 3,
+    explanation: "O aquecimento aumenta a temperatura corporal, melhora o fluxo sanguíneo e a lubrificação articular, preparando o corpo para o esforço e reduzindo o risco de lesões."
+  },
+  {
+    q: "Sobre a hidratação durante o exercício físico, é correto afirmar que:",
+    options: [
+      "Deve-se evitar beber água para não passar mal",
+      "A reposição de líquidos é importante para regular a temperatura corporal e repor as perdas pelo suor",
+      "A água só deve ser ingerida depois do treino",
+      "Apenas atletas de alto rendimento precisam se hidratar"
+    ],
+    correct: 1,
+    explanation: "A desidratação prejudica o desempenho e a regulação da temperatura. A recomendação é beber água antes, durante e depois da atividade física."
+  },
+  {
+    q: "Como o Índice de Massa Corporal (IMC) é calculado?",
+    options: [
+      "Peso dividido pela altura ao quadrado",
+      "Altura dividida pelo peso",
+      "Peso multiplicado pela altura",
+      "Idade dividida pelo peso"
+    ],
+    correct: 0,
+    explanation: "IMC = peso (kg) ÷ altura² (m). É um indicador geral, mas não diferencia massa muscular de gordura — por isso deve ser interpretado com cautela."
+  },
+  {
+    q: "Quais são os componentes da aptidão física relacionados à saúde?",
+    options: [
+      "Apenas a força muscular",
+      "Apenas a velocidade",
+      "Resistência cardiorrespiratória, força/resistência muscular, flexibilidade e composição corporal",
+      "Velocidade, agilidade, equilíbrio e coordenação motora"
+    ],
+    correct: 2,
+    explanation: "Os componentes relacionados à saúde são: resistência cardiorrespiratória, força e resistência muscular, flexibilidade e composição corporal. Velocidade e agilidade são componentes ligados ao desempenho."
+  },
+  {
+    q: "Flexibilidade é a capacidade de:",
+    options: [
+      "Realizar movimentos com grande amplitude articular",
+      "Levantar cargas máximas",
+      "Correr por longas distâncias",
+      "Executar movimentos com máxima velocidade"
+    ],
+    correct: 0,
+    explanation: "Flexibilidade é a amplitude de movimento disponível em uma articulação ou conjunto de articulações, importante para a postura e para a prevenção de lesões."
+  },
+  {
+    q: "A resistência aeróbica (cardiorrespiratória) está relacionada à:",
+    options: [
+      "Capacidade de levantar a carga máxima uma única vez",
+      "Capacidade do corpo de manter um esforço prolongado com produção de energia dependente de oxigênio",
+      "Velocidade de reação a um estímulo",
+      "Amplitude de movimento das articulações"
+    ],
+    correct: 1,
+    explanation: "É a capacidade do sistema cardiovascular e respiratório de fornecer oxigênio aos músculos durante esforços prolongados — como correr, nadar ou pedalar por mais tempo."
+  },
+  {
+    q: "Qual é a recomendação de sono para adolescentes de 14 a 17 anos?",
+    options: ["4 a 5 horas por noite", "6 horas por noite", "8 a 10 horas por noite", "12 a 14 horas por noite"],
+    correct: 2,
+    explanation: "A recomendação é de 8 a 10 horas de sono por noite. O sono adequado é essencial para memória, humor, crescimento e recuperação física."
+  },
+  {
+    q: "Sobre o alongamento, é correto afirmar que:",
+    options: [
+      "Deve ser feito sempre antes de qualquer exercício intenso, com amplitude máxima",
+      "Substitui o exercício aeróbico",
+      "Não traz nenhum benefício ao corpo",
+      "Ajuda a manter ou ampliar a amplitude de movimento e é mais indicado após o aquecimento ou no fim da sessão"
+    ],
+    correct: 3,
+    explanation: "O alongamento contribui para a flexibilidade e o relaxamento muscular. Alongamentos intensos com o corpo 'frio' podem aumentar o risco de lesão."
+  },
+  {
+    q: "O que caracteriza o comportamento sedentário?",
+    options: [
+      "Dormir 8 horas por noite",
+      "Treinar uma hora por dia",
+      "Permanecer muito tempo sentado ou deitado em atividades de baixo gasto energético, como telas e TV",
+      "Ir caminhando para a escola"
+    ],
+    correct: 2,
+    explanation: "Comportamento sedentário é o tempo em atividades de baixo gasto energético na posição sentada ou deitada. Ele é um fator de risco independente da prática de exercícios."
+  },
+  {
+    q: "Qual das situações abaixo é um exemplo de atividade física no tempo de lazer?",
+    options: [
+      "Fazer a lição de casa sentado",
+      "Jogar futebol com os amigos no fim de semana",
+      "Assistir a uma série deitado no sofá",
+      "Ir de carro até a escola"
+    ],
+    correct: 1,
+    explanation: "Atividades físicas de lazer são aquelas praticadas no tempo livre por prazer, como jogos, esportes, dança, caminhadas e brincadeiras."
+  },
+  {
+    q: "A prática regular de atividade física na adolescência está associada a:",
+    options: [
+      "Piora da autoestima e do convívio social",
+      "Aumento da ansiedade e do isolamento",
+      "Melhora do humor, da autoestima, da socialização e do rendimento escolar",
+      "Nenhum efeito sobre a saúde mental"
+    ],
+    correct: 2,
+    explanation: "Além dos benefícios físicos, a atividade física libera neurotransmissores como endorfina e serotonina, melhorando humor, autoestima, concentração e convívio social."
+  },
+  {
+    q: "Antes de iniciar um programa de exercícios físicos, é recomendável:",
+    options: [
+      "Começar imediatamente com cargas máximas",
+      "Passar por uma avaliação de saúde e iniciar de forma gradual e progressiva",
+      "Praticar somente treinos de alta intensidade",
+      "Dispensar qualquer orientação profissional"
+    ],
+    correct: 1,
+    explanation: "A progressão gradual e a avaliação prévia (especialmente em caso de condições de saúde) tornam a prática mais segura e eficaz."
+  },
+  {
+    q: "O aumento da frequência cardíaca durante o exercício é:",
+    options: [
+      "Sinal de doença cardíaca em qualquer situação",
+      "Motivo para interromper imediatamente a atividade",
+      "Sempre sinal de desidratação",
+      "Uma resposta normal do corpo ao esforço, que aumenta o aporte de oxigênio aos músculos"
+    ],
+    correct: 3,
+    explanation: "Durante o esforço, o coração bombeia mais sangue para levar oxigênio e nutrientes aos músculos. É uma adaptação fisiológica normal e esperada."
+  },
+  {
+    q: "Qual conjunto de atitudes contribui para uma boa qualidade de vida?",
+    options: [
+      "Dormir pouco para estudar mais e pular refeições",
+      "Ficar a maior parte do dia em frente às telas",
+      "Equilíbrio entre estudo, sono adequado, alimentação saudável, atividade física regular e lazer",
+      "Consumir bebidas energéticas diariamente"
+    ],
+    correct: 2,
+    explanation: "Qualidade de vida resulta de um conjunto de hábitos: sono de qualidade, alimentação equilibrada, movimento regular, saúde mental, convivência social e lazer."
+  }
+];
+
+/* =========================================================
+   ESTADO DO QUESTIONÁRIO
+   ========================================================= */
+let current = 0;
+let score = 0;
+let answered = false;
+let userAnswers = []; // guarda o índice escolhido em cada questão
+
+const letters = ["A", "B", "C", "D"];
+
+/* Elementos */
+const elCounter     = document.getElementById("counter");
+const elScoreLive   = document.getElementById("scoreLive");
+const elProgressBar = document.getElementById("progressBar");
+const elQuestion    = document.getElementById("questionText");
+const elOptions     = document.getElementById("options");
+const elFeedback    = document.getElementById("feedback");
+const elNextBtn     = document.getElementById("nextBtn");
+const elQuiz        = document.getElementById("quiz");
+const elResult      = document.getElementById("result");
+
+/* =========================================================
+   RENDERIZAR QUESTÃO
+   ========================================================= */
+function renderQuestion() {
+  answered = false;
+  const item = questions[current];
+
+  elCounter.textContent = `Questão ${current + 1} de ${questions.length}`;
+  elScoreLive.textContent = `Acertos: ${score}`;
+  elProgressBar.style.width = `${(current / questions.length) * 100}%`;
+
+  elQuestion.textContent = item.q;
+  elOptions.innerHTML = "";
+
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span class="text"></span>`;
+    btn.querySelector(".text").textContent = opt;
+    btn.addEventListener("click", () => selectOption(i));
+    elOptions.appendChild(btn);
+  });
+
+  elFeedback.hidden = true;
+  elFeedback.className = "feedback";
+  elNextBtn.hidden = true;
+  elNextBtn.textContent = (current === questions.length - 1)
+    ? "Ver resultado 🏁"
+    : "Próxima questão →";
+}
+
+/* =========================================================
+   SELECIONAR RESPOSTA
+   ========================================================= */
+function selectOption(index) {
+  if (answered) return;
+  answered = true;
+
+  const item = questions[current];
+  const isCorrect = index === item.correct;
+  const buttons = elOptions.querySelectorAll(".option");
+
+  userAnswers[current] = index;
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === item.correct) {
+      btn.classList.add("correct");
+    } else if (i === index) {
+      btn.classList.add("wrong");
+    } else {
+      btn.classList.add("faded");
+    }
+  });
+
+  if (isCorrect) {
+    score++;
+    elFeedback.className = "feedback ok";
+    elFeedback.innerHTML = `<strong>✅ Resposta correta!</strong>${item.explanation}`;
+  } else {
+    elFeedback.className = "feedback no";
+    elFeedback.innerHTML =
+      `<strong>❌ Resposta incorreta.</strong>Alternativa correta: <b>${letters[item.correct]}) ${item.options[item.correct]}</b><br>${item.explanation}`;
+  }
+
+  elFeedback.hidden = false;
+  elScoreLive.textContent = `Acertos: ${score}`;
+  elNextBtn.hidden = false;
+  elNextBtn.focus();
+}
+
+/* =========================================================
+   AVANÇAR
+   ========================================================= */
+elNextBtn.addEventListener("click", () => {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+});
+
+/* =========================================================
+   RESULTADO FINAL
+   ========================================================= */
+function showResult() {
+  elQuiz.hidden = true;
+  elResult.hidden = false;
+
+  const total = questions.length;
+  const percent = Math.round((score / total) * 100);
+
+  document.getElementById("scoreValue").textContent = `${score}/${total}`;
+  document.getElementById("scorePercent").textContent = `${percent}%`;
+
+  // Círculo animado
+  const circle = document.getElementById("scoreCircle");
+  let deg = 0;
+  const target = (score / total) * 360;
+  const anim = setInterval(() => {
+    deg += 6;
+    if (deg >= target) { deg = target; clearInterval(anim); }
+    circle.style.background =
+      `conic-gradient(${percent >= 60 ? "#38ef7d" : percent >= 40 ? "#fbbf24" : "#ef4444"} ${deg}deg, #e6ecf1 ${deg}deg)`;
+  }, 12);
+
+  // Mensagem
+  let title = "", msg = "";
+  if (percent >= 90) {
+    title = "🏆 Excelente!";
+    msg = "Você domina os conceitos sobre bem-estar, qualidade de vida e atividade física. Continue sendo um multiplicador de hábitos saudáveis entre seus colegas!";
+  } else if (percent >= 70) {
+    title = "💪 Muito bom!";
+    msg = "Você tem uma boa base de conhecimentos. Revise os pontos que errou e aprofunde o tema — você está no caminho certo para uma vida mais ativa e saudável.";
+  } else if (percent >= 50) {
+    title = "🙂 Bom, mas dá para melhorar!";
+    msg = "Você acertou parte das questões, mas vale revisar os conceitos de atividade física, exercício, sedentarismo e qualidade de vida. Retome o conteúdo e tente novamente.";
+  } else {
+    title = "📚 Hora de revisar!";
+    msg = "Não desanime: este é um ótimo ponto de partida. Reveja os conceitos básicos sobre atividade física, saúde e bem-estar, converse com seu professor e refaça o questionário.";
+  }
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMsg").textContent = msg;
+
+  // Revisão
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  questions.forEach((item, i) => {
+    const chosen = userAnswers[i];
+    const ok = chosen === item.correct;
+    const div = document.createElement("div");
+    div.className = "review-item";
+
+    const tag = `<span class="tag ${ok ? "ok" : "no"}">${ok ? "acertou" : "errou"}</span>`;
+    let html = `<div class="rq">${i + 1}. ${item.q} ${tag}</div>`;
+    if (!ok) {
+      html += `<div class="ra">Sua resposta: ${letters[chosen]}) ${item.options[chosen]}</div>`;
+    }
+    html += `<div class="rc">Correta: ${letters[item.correct]}) ${item.options[item.correct]}</div>`;
+    div.innerHTML = html;
+    list.appendChild(div);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   REINICIAR
+   ========================================================= */
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  score = 0;
+  userAnswers = [];
+  elResult.hidden = true;
+  elQuiz.hidden = false;
+  elProgressBar.style.width = "0%";
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* =========================================================
+   INICIAR
+   ========================================================= */
+renderQuestion();
+</script>
+</body>
+</html>
