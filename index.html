@@ -305,8 +305,6 @@
       <summary>Ver revisão das questões</summary>
       <div id="reviewList"></div>
     </details>
-
-    <button class="btn btn-primary" id="restartBtn">Refazer o questionário ↻</button>
   </div>
 
 </div>
@@ -534,7 +532,7 @@ const questions = [
 let current = 0;
 let score = 0;
 let answered = false;
-let userAnswers = []; // guarda o índice escolhido em cada questão
+let userAnswers = [];
 
 const letters = ["A", "B", "C", "D"];
 
@@ -696,20 +694,6 @@ function showResult() {
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-/* =========================================================
-   REINICIAR
-   ========================================================= */
-document.getElementById("restartBtn").addEventListener("click", () => {
-  current = 0;
-  score = 0;
-  userAnswers = [];
-  elResult.hidden = true;
-  elQuiz.hidden = false;
-  elProgressBar.style.width = "0%";
-  renderQuestion();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
 
 /* =========================================================
    INICIAR
